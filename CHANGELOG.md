@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 0.3.0 – interface
+
+- Nouvelle interface Streamlit en six vues : tableau de bord (indicateurs, défauts par type et par fonction, points d'attention), exigences (filtres, texte annoté, avant / après), traçabilité (graphe Graphviz), anomalies (décision Valider / Corriger / Rejeter, suivi des anomalies de sécurité, export CSV), test d'une exigence, exports (HTML, ReqIF, CSV, JSON).
+- Logique d'interface dans `reqpilot/ui.py`, testée sans navigateur ; démarrage de l'app testé sur chaque projet de démonstration.
+- Couleurs validées pour le daltonisme et toujours doublées d'un libellé ; thèmes clair et sombre.
+- Hors ligne, un squelette de cas de test n'est plus proposé pour une exigence défectueuse (elle se corrige d'abord).
+
+## 0.2.1
+
+Corrections révélées par les premiers essais en mode LLM :
+- Les critères de réussite des cas de test générés ne peuvent plus contenir de valeur absente de l'exigence (remplacée par `[TBD: value]`) ; les valeurs du stimulus restent libres.
+- Une exigence sans défaut n'est plus réécrite (le LLM avait changé « below 15 m » en « within 15 m ») et ne coûte plus qu'un appel.
+- Une unité manquante peut être demandée par `80 [TBD: unit]` : la critique l'accepte au lieu de rejeter la reformulation.
+- Questions à l'ingénieur en français dans les deux modes.
+
 ## 0.2.0
 
 **Méthode**

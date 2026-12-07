@@ -29,6 +29,19 @@ ReqPilot fait une première passe automatique et **laisse toujours la décision 
 | **Tri des anomalies** | « Phantom braking on motorway overpass » → SYS-AEB-005, doublon de ISS-004, **sécurité**, revue humaine | BM25 + glossaire + LLM |
 | **Reformulation et tests** | reformulation EARS, questions à poser, cas de test vérifiables | LLM sous critique |
 
+## L'interface
+
+`streamlit run app.py` ouvre une application en six vues, en thème clair ou sombre :
+
+| | |
+|---|---|
+| ![Tableau de bord](docs/img/dashboard.png) | ![Détail d'une exigence](docs/img/exigence.png) |
+| **Tableau de bord** : indicateurs, défauts par type et par fonction, points d'attention (conflits, liens cassés, exigences ASIL C/D à corriger). | **Exigences** : tableau filtrable (fonction, ASIL, type de défaut, recherche) ; le détail surligne les mots fautifs avec le nom du défaut, et place l'exigence d'origine à côté de la reformulation, où les `[TBD]` à compléter ressortent. |
+| ![Tri des anomalies](docs/img/anomalies.png) | ![Traçabilité](docs/img/tracabilite.png) |
+| **Anomalies** : l'outil propose, l'ingénieur décide. Pour chaque anomalie : Valider, Corriger le lien ou Rejeter, avec commentaire ; une barre suit les anomalies de sécurité encore sans décision. Les décisions s'exportent en CSV. | **Traçabilité** : graphe exigence système → logicielle → test, bordure colorée par statut, parent introuvable en pointillés rouges ; matrice et constats en dessous. |
+
+Deux vues de plus : **Tester une exigence** (une phrase, avec exemples prêts) et **Exports** (rapport HTML, ReqIF annoté à réimporter dans DOORS ou Polarion, défauts en CSV pour Excel, analyse JSON). Chaque couleur est doublée d'un libellé : l'information ne dépend jamais de la seule couleur.
+
 ## Le principe : les règles garantissent, le LLM comprend, la critique contrôle
 
 ```mermaid
@@ -90,9 +103,9 @@ reqpilot check "The LKA system shall keep the vehicle in the centre of the lane.
 reqpilot analyze data/novadrive_dev.json --json out.json
 reqpilot export data/novadrive_dev.json reviewed.reqif   # ReqIF avec un attribut ReqPilot.Findings
 reqpilot analyze examples/doors_export.csv --issues examples/jira_issues.csv   # exports CSV
-streamlit run app.py        # interface web : une exigence ou un projet (JSON, ReqIF ou CSV)
+streamlit run app.py        # interface web : tableau de bord, exigences, traçabilité, anomalies, exports
 uvicorn reqpilot.api:app    # API REST, documentation sur /docs
-make test                   # 53 tests
+make test                   # 68 tests
 make eval                   # évaluation hors ligne -> eval/results/
 make eval-llm               # évaluation LLM (GROQ_API_KEY) ; réponses enregistrées dans llm_cache/
 make eval-replay            # rejoue llm_cache/ sans clé ni réseau
@@ -122,11 +135,13 @@ src/reqpilot/
   pipeline.py       analyse complète d'un projet
   evaluate.py       évaluation chiffrée dev / validation / test
   report.py         rapport HTML autonome (la démo en ligne)
+  ui.py             logique de l'interface : surlignage, filtres, graphe, décisions, exports
   api.py · cli.py   API FastAPI et ligne de commande
-app.py              interface Streamlit
+app.py              interface Streamlit (6 vues)
+docs/img/           captures d'écran
 data/               jeux fictifs annotés dev / validation / test (scripts/make_dataset.py)
 examples/           exports CSV d'exemple (DOORS, Jira)
-tests/              53 tests, dont les agents avec un LLM simulé et le cache
+tests/              68 tests : règles, agents (LLM simulé), cache, CSV, logique d'interface, démarrage de l'app
 ```
 
 ## Limites et suite

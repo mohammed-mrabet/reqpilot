@@ -36,10 +36,28 @@ from .models import (
     RequirementReview,
     Severity,
 )
-from .rules import DEFECT_RULES, check_requirement, ears_pattern, quantities
+from .rules import _QTY, DEFECT_RULES, check_requirement, ears_pattern, quantities
 
 MAX_ATTEMPTS = 2
 _TBD = re.compile(r"\[TBD[^\]]*\]", re.I)
+_VALUE_TBD = re.compile(r"\d+(?:[.,]\d+)?\s*\[TBD[^\]]*\]", re.I)  # « 80 [TBD: unit] » : unité demandée
+_EXPECTED = re.compile(r"expected result|pass criterion|pass if|\bpass\b", re.I)
+
+
+def guard_test_case(req: Requirement, test: str) -> str:
+    """Un critère de réussite ne peut citer que des valeurs de l'exigence. Les valeurs du stimulus
+    (entrées de test : « un piéton à 14 m ») sont libres ; dans le résultat attendu, toute valeur
+    absente de l'exigence est remplacée par [TBD: value] : la tolérance n'est pas au LLM de la fixer."""
+    m = _EXPECTED.search(test)
+    if not m:
+        return test
+    allowed = set(quantities(req.text))
+    head, tail = test[: m.start()], test[m.start():]
+
+    def repl(q: re.Match) -> str:
+        return q.group(0) if set(quantities(q.group(0))) <= allowed else "[TBD: value]"
+
+    return head + _QTY.sub(repl, tail)
 
 
 # --- revue d'exigence ----------------------------------------------------------------------
@@ -60,7 +78,7 @@ def critique(req: Requirement, review: LLMReview, compound: bool) -> list[str]:
     problems = []
     if len(re.findall(r"\bshall\b", text, re.I)) != 1:
         problems.append("la reformulation doit contenir exactement un « shall »")
-    neutral = _TBD.sub("TBDVALUE", text)
+    neutral = _TBD.sub("TBDVALUE", _VALUE_TBD.sub("TBDVALUE", text))
     remaining = {f.rule for f in check_requirement(Requirement(id="x", text=neutral)) if f.rule in DEFECT_RULES}
     if remaining:
         problems.append(f"la reformulation garde des défauts : {', '.join(sorted(remaining))}")
@@ -95,7 +113,7 @@ def offline_suggestions(req: Requirement, findings: list[Finding]) -> tuple[list
         elif f.rule == "PRONOUN":
             questions.append("Quel composant est désigné par le sujet de la phrase ?")
     tests = []
-    if not any(f.rule in ("VAGUE", "ESCAPE", "OPEN_ENDED") for f in findings):
+    if not any(f.rule in DEFECT_RULES for f in findings):  # une exigence défectueuse se corrige avant de se tester
         parts = re.split(r",?\s*\bthen\b\s*|,\s*(?=the\b)", req.text, maxsplit=1, flags=re.I)
         if len(parts) == 2 and re.match(r"\s*(when|while|if|where)\b", parts[0], re.I):
             tests.append(f"Stimulus: {parts[0].strip()}. Pass criterion: {parts[1].strip().rstrip('.')}.")
@@ -119,7 +137,11 @@ def build_review_graph(llm: StructuredLLM | None):
     def critic_node(state: ReviewState) -> ReviewState:
         compound = any(f.rule == "COMPOUND" for f in state["rule_findings"]) or any(
             d.type == "COMPOUND" for d in state["llm_review"].defects)
-        return {"critic": critique(state["req"], state["llm_review"], compound)}
+        req = state["req"]
+        if not any(f.rule in DEFECT_RULES for f in state["rule_findings"]) and not any(
+                _evidence_ok(req, d.evidence) for d in state["llm_review"].defects):
+            return {"critic": []}  # rien à corriger : pas de reformulation à contrôler, pas de 2e appel
+        return {"critic": critique(req, state["llm_review"], compound)}
 
     def route(state: ReviewState) -> str:
         return "llm" if state["critic"] and state["attempts"] < MAX_ATTEMPTS else END
@@ -154,11 +176,15 @@ def review_requirement(req: Requirement, llm: StructuredLLM | None = None, graph
                                     evidence=d.evidence, source="llm"))
             known.add(d.type)
     notes = state.get("critic") or []
-    accepted = not notes
+    if not any(f.rule in DEFECT_RULES for f in findings):
+        notes = []  # exigence sans défaut : on ne la réécrit pas (une reformulation peut en changer le sens)
+        rewrite = ""
+    else:
+        rewrite = review.rewrite if not notes else ""
     return RequirementReview(
         requirement_id=req.id, ears_pattern=ears_pattern(req.text), findings=findings,
-        rewrite=review.rewrite if accepted else "", missing_information=review.missing_information,
-        test_cases=review.test_cases[:3],
+        rewrite=rewrite, missing_information=review.missing_information,
+        test_cases=[guard_test_case(req, t) for t in review.test_cases[:3]],
         critic_notes=[f"reformulation rejetée après {state['attempts']} essais : {n}" for n in notes],
         mode="llm")
 

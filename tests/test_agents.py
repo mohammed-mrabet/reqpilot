@@ -61,3 +61,29 @@ def test_llm_links_are_limited_to_candidates(fake_llm, dev_project):
     for t in a.triage:
         assert "NOT-A-REQ" not in t.linked_requirements
         assert set(t.linked_requirements) <= {c for c, _ in t.candidates}
+
+
+def test_pass_criteria_cannot_invent_values():
+    from reqpilot.agents import guard_test_case
+
+    req = Requirement(id="R", text="When a pedestrian is detected below 15 m, the AEB system shall brake within 200 ms.")
+    t = guard_test_case(req, "Stimulus: pedestrian at 14 m, speed 50 km/h. Expected result: braking within 200 ms and 6 m/s² deceleration.")
+    assert "14 m" in t and "50 km/h" in t  # entrées de test : libres
+    assert "200 ms" in t and "6 m/s²" not in t and "[TBD: value]" in t  # critère : seulement les valeurs de l'exigence
+
+
+def test_clean_requirement_is_not_rewritten(fake_llm):
+    text = "When a pedestrian is detected below 15 m, the AEB system shall trigger emergency braking within 200 ms."
+    answer = {"defects": [], "rewrite": text.replace("below", "within"), "test_cases": []}
+    llm = fake_llm({"LLMReview": [answer]})
+    r = review_requirement(Requirement(id="R", text=text), llm)
+    assert r.rewrite == "" and not r.critic_notes and llm.calls == 1
+
+
+def test_missing_unit_placeholder_is_accepted():
+    from reqpilot.agents import critique
+    from reqpilot.models import LLMReview
+
+    req = Requirement(id="R", text="The AEB system should detect stationary vehicles at a distance of 80.")
+    ok = LLMReview(rewrite="The AEB system shall detect stationary vehicles at a distance of 80 [TBD: unit].")
+    assert critique(req, ok, compound=False) == []

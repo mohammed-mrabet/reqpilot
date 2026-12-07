@@ -17,10 +17,15 @@ Rules:
 1. Report a defect only if you can quote the exact words that cause it ("evidence").
 2. Rewrite the requirement in EARS form (When/While/If-then/Where/ubiquitous), as ONE requirement.
    If it was compound, rewrite only the first part and say so in missing_information.
+   If the requirement has no defect, return it unchanged as the rewrite.
 3. NEVER invent a value, threshold or unit. If a value is missing, write a placeholder "[TBD: <what>]"
-   and add a question for the system engineer in missing_information.
+   and add a question for the system engineer in missing_information. If only the unit is missing,
+   keep the number and write the unit as a placeholder, e.g. "80 [TBD: unit]".
 4. Keep every value that is already in the requirement, unchanged.
-5. Propose at most 3 verifiable test cases (stimulus, condition, expected result with pass criterion).
+5. Write the questions in missing_information in French (the engineers' working language).
+6. Propose at most 3 verifiable test cases (stimulus, condition, expected result with pass criterion).
+   You may choose stimulus values (test inputs), but the pass criterion may only use values that are
+   in the requirement, or "[TBD: <what>]": a tolerance is not yours to decide.
 """
 
 REVIEW_USER = """Requirement {id} (feature {feature}, ASIL {asil}):
