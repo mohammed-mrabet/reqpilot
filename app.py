@@ -31,7 +31,8 @@ st.sidebar.write("Mode : **LLM (Groq)**" if llm else "Mode : **hors ligne** (rè
 one, project_tab = st.tabs(["Une exigence", "Un projet"])
 
 with one:
-    text = st.text_area("Exigence (en anglais)", "The AEB system shall warn the driver quickly before an emergency braking, if possible.")
+    example = "The AEB system shall warn the driver quickly before an emergency braking, if possible."
+    text = st.text_area("Exigence (en anglais)", example)
     c1, c2 = st.columns(2)
     feature = c1.text_input("Fonction", "ACC")
     asil = c2.selectbox("ASIL", ["QM", "A", "B", "C", "D"], index=2)
@@ -54,16 +55,26 @@ with one:
             st.warning(n)
 
 with project_tab:
-    up = st.file_uploader("Projet JSON ou ReqIF", type=["json", "reqif", "xml"])
+    up = st.file_uploader("Exigences : JSON, ReqIF ou CSV (export DOORS / Polarion)", type=["json", "reqif", "xml", "csv"])
+    up_issues = st.file_uploader("Anomalies (facultatif) : CSV (export Jira)", type=["csv"])
+
+    def _saved(f) -> str:
+        with tempfile.NamedTemporaryFile(suffix=Path(f.name).suffix, delete=False) as tmp:
+            tmp.write(f.getvalue())
+        return tmp.name
+
+    issues_path = _saved(up_issues) if up_issues else None
     if up is None:
         st.write("Aucun fichier : le projet de démonstration NovaDrive est utilisé.")
-        project = load_project(DEMO)
-    elif up.name.endswith(".json"):
+        project = load_project(DEMO, issues_path)
+    elif up.name.endswith(".json") and not issues_path:
         project = Project(**json.loads(up.getvalue()))
     else:
-        with tempfile.NamedTemporaryFile(suffix=".reqif", delete=False) as tmp:
-            tmp.write(up.getvalue())
-        project = load_project(tmp.name)
+        try:
+            project = load_project(_saved(up), issues_path)
+        except ValueError as e:
+            st.error(str(e))
+            st.stop()
     if st.button("Lancer l'analyse", type="primary"):
         with st.spinner("Analyse en cours…"):
             analysis = analyze(project, mode="llm" if llm else "offline", llm=llm)

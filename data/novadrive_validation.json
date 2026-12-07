@@ -1,0 +1,368 @@
+{
+  "name": "NovaDrive ADAS (fictif) – validation",
+  "requirements": [
+    {
+      "id": "SYS-AEB-020",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When the ego vehicle approaches a cyclist crossing its path with a TTC below 1.2 s, the AEB system shall brake with a deceleration of at least 5 m/s²."
+    },
+    {
+      "id": "SYS-AEB-021",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [],
+      "text": "The AEB system shall respond promptly to a driver override."
+    },
+    {
+      "id": "SYS-AEB-022",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "The AEB system shall detect obstacles under normal visibility, when applicable."
+    },
+    {
+      "id": "SW-AEB-120",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [
+        "SYS-AEB-020"
+      ],
+      "text": "The perception module shall track cyclists at a range of 60."
+    },
+    {
+      "id": "SW-AEB-121",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [
+        "SYS-AEB-020"
+      ],
+      "text": "They shall be prioritised by the threat assessment over static objects."
+    },
+    {
+      "id": "SYS-ACC-020",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "When a vehicle cuts in at a distance below 20 m, the ACC system shall reduce the speed and shall alert the driver."
+    },
+    {
+      "id": "SYS-ACC-021",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "The ACC system could resume automatically after a stop of less than 3 s."
+    },
+    {
+      "id": "SYS-ACC-022",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "While the ACC is engaged, the ACC system shall keep the set speed with an error below 2 km/h."
+    },
+    {
+      "id": "SW-ACC-220",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "The speed controller shall support trucks, buses, vans, among others."
+    },
+    {
+      "id": "SYS-LKA-020",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "If the camera is blinded by the sun, then the LKA system shall become unavailable within 200 ms."
+    },
+    {
+      "id": "SYS-LKA-021",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "QM",
+      "parents": [],
+      "text": "The LKA system shall provide an intuitive haptic feedback."
+    },
+    {
+      "id": "SW-LKA-320",
+      "level": "SW",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [
+        "SYS-LKA-020"
+      ],
+      "text": "The camera monitor shall evaluate the image contrast every 50 ms."
+    },
+    {
+      "id": "SYS-BSD-020",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "When a vehicle approaches from behind at more than 10 km/h relative speed, the BSD system shall warn the driver 3 s before it enters the blind spot."
+    },
+    {
+      "id": "SYS-BSD-021",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "The BSD system shall have sufficient coverage of the adjacent lane."
+    },
+    {
+      "id": "SYS-HMI-020",
+      "level": "SYS",
+      "feature": "HMI",
+      "asil": "QM",
+      "parents": [],
+      "text": "The ADAS HMI shall show the speed limit and the ACC set speed."
+    },
+    {
+      "id": "SYS-DIAG-020",
+      "level": "SYS",
+      "feature": "DIAG",
+      "asil": "B",
+      "parents": [],
+      "text": "When the supply voltage drops below 9 V, the ADAS ECU shall switch to a safe state within 10 ms."
+    },
+    {
+      "id": "SYS-AEB-023",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "The AEB system shall brake before a collision occurs."
+    },
+    {
+      "id": "SYS-LKA-022",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "The LKA system shall keep the vehicle in the centre of the lane."
+    },
+    {
+      "id": "SYS-ACC-023",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "The ACC system shall follow the preceding vehicle at a safe distance."
+    },
+    {
+      "id": "SYS-BSD-022",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "The BSD warning light shall be visible to the driver."
+    },
+    {
+      "id": "SYS-DIAG-021",
+      "level": "SYS",
+      "feature": "DIAG",
+      "asil": "B",
+      "parents": [],
+      "text": "The ADAS ECU shall log and transmit sensor faults to the gateway."
+    },
+    {
+      "id": "SYS-ACC-024",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "When the driver selects the sport mode, the ACC system shall use a time gap of 1.0 s."
+    }
+  ],
+  "tests": [
+    {
+      "id": "TC-120",
+      "verifies": [
+        "SYS-AEB-020",
+        "SW-AEB-120"
+      ]
+    },
+    {
+      "id": "TC-121",
+      "verifies": [
+        "SYS-AEB-021"
+      ]
+    },
+    {
+      "id": "TC-122",
+      "verifies": [
+        "SYS-AEB-022"
+      ]
+    },
+    {
+      "id": "TC-123",
+      "verifies": [
+        "SW-AEB-121"
+      ]
+    },
+    {
+      "id": "TC-220",
+      "verifies": [
+        "SYS-ACC-020"
+      ]
+    },
+    {
+      "id": "TC-221",
+      "verifies": [
+        "SYS-ACC-021"
+      ]
+    },
+    {
+      "id": "TC-222",
+      "verifies": [
+        "SYS-ACC-022"
+      ]
+    },
+    {
+      "id": "TC-223",
+      "verifies": [
+        "SW-ACC-220"
+      ]
+    },
+    {
+      "id": "TC-320",
+      "verifies": [
+        "SYS-LKA-020",
+        "SW-LKA-320"
+      ]
+    },
+    {
+      "id": "TC-321",
+      "verifies": [
+        "SYS-LKA-021"
+      ]
+    },
+    {
+      "id": "TC-420",
+      "verifies": [
+        "SYS-BSD-020"
+      ]
+    },
+    {
+      "id": "TC-421",
+      "verifies": [
+        "SYS-BSD-021"
+      ]
+    },
+    {
+      "id": "TC-520",
+      "verifies": [
+        "SYS-HMI-020"
+      ]
+    },
+    {
+      "id": "TC-521",
+      "verifies": [
+        "SYS-DIAG-020"
+      ]
+    },
+    {
+      "id": "TC-124",
+      "verifies": [
+        "SYS-AEB-023"
+      ]
+    },
+    {
+      "id": "TC-322",
+      "verifies": [
+        "SYS-LKA-022"
+      ]
+    },
+    {
+      "id": "TC-224",
+      "verifies": [
+        "SYS-ACC-023",
+        "SYS-ACC-024"
+      ]
+    },
+    {
+      "id": "TC-422",
+      "verifies": [
+        "SYS-BSD-022"
+      ]
+    },
+    {
+      "id": "TC-522",
+      "verifies": [
+        "SYS-DIAG-021"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-101",
+      "title": "Late braking for crossing bicycle",
+      "description": "Cyclist dummy crossing at 25 km/h, TTC 1.0 s: the brakes were applied with only 3 m/s²."
+    },
+    {
+      "id": "ISS-102",
+      "title": "Cyclist lost by tracker at long range",
+      "description": "Cyclists are dropped by the tracker beyond 40 m on the test track."
+    },
+    {
+      "id": "ISS-103",
+      "title": "ACC keeps speed after cut-in",
+      "description": "A car cut in 15 m ahead and the ACC did not slow down nor alert the driver."
+    },
+    {
+      "id": "ISS-104",
+      "title": "Cut-in vehicle ignored by ACC",
+      "description": "Vehicle merging into our lane at short distance: no deceleration from ACC."
+    },
+    {
+      "id": "ISS-105",
+      "title": "Set speed error of 5 km/h",
+      "description": "With ACC engaged at 110 km/h, the actual speed oscillates between 105 and 115 km/h."
+    },
+    {
+      "id": "ISS-106",
+      "title": "LKA stays active when camera is dazzled",
+      "description": "Low sun in front of the camera: LKA kept steering for 2 s with unreliable lane data."
+    },
+    {
+      "id": "ISS-107",
+      "title": "Rear approaching car warned too late",
+      "description": "Fast car approaching from behind: blind spot warning only when it was already in the blind spot."
+    },
+    {
+      "id": "ISS-108",
+      "title": "Speed limit missing on cluster",
+      "description": "The speed limit sign value is not displayed next to the ACC set speed."
+    },
+    {
+      "id": "ISS-109",
+      "title": "No safe state on undervoltage",
+      "description": "Supply dropped to 8.5 V during cranking and the ECU did not switch to safe state."
+    },
+    {
+      "id": "ISS-110",
+      "title": "Undervoltage reaction missing during engine start",
+      "description": "When the battery voltage falls under 9 V at engine start, the ADAS ECU keeps running normally."
+    },
+    {
+      "id": "ISS-111",
+      "title": "Haptic feedback felt as aggressive",
+      "description": "Testers describe the steering wheel vibration of LKA as too strong."
+    },
+    {
+      "id": "ISS-112",
+      "title": "Override by driver not respected",
+      "description": "Driver pressed the accelerator pedal strongly but AEB kept braking for 0.8 s."
+    }
+  ]
+}

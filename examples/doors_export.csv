@@ -1,0 +1,5 @@
+Object Identifier;Object Text;Object Type;Function;ASIL;Derived From;Verified By
+SYS-PA-001;When the driver selects reverse gear and an obstacle is detected within 1.5 m, the park assist system shall emit an acoustic warning within 200 ms.;System;PA;B;;TC-PA-01
+SYS-PA-002;The park assist system shall be visible to the driver.;System;PA;QM;;
+SW-PA-101;The ultrasonic driver shall measure the distance every 50 ms and report it.;Software;PA;B;SYS-PA-001;TC-PA-01
+SW-PA-102;The obstacle filter shall ignore echoes below 0.2.;Software;PA;B;SYS-PA-009;TC-PA-02

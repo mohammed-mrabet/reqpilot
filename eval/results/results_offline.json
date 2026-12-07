@@ -79,7 +79,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
         "fn": 0
       },
@@ -151,7 +151,7 @@
     }
   },
   {
-    "split": "heldout",
+    "split": "validation",
     "mode": "offline",
     "seconds": 0.0,
     "llm_calls": 0,
@@ -160,20 +160,20 @@
     "defects": {
       "micro": {
         "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "f1": 0.8,
-        "tp": 10,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 15,
         "fp": 0,
-        "fn": 5
+        "fn": 0
       },
       "per_type": {
         "VAGUE": {
           "precision": 1.0,
-          "recall": 0.5,
-          "f1": 0.6666666666666666,
-          "tp": 4,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 8,
           "fp": 0,
-          "fn": 4
+          "fn": 0
         },
         "ESCAPE": {
           "precision": 1.0,
@@ -201,11 +201,11 @@
         },
         "COMPOUND": {
           "precision": 1.0,
-          "recall": 0.5,
-          "f1": 0.6666666666666666,
-          "tp": 1,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
           "fp": 0,
-          "fn": 1
+          "fn": 0
         },
         "WEAK_MODAL": {
           "precision": 1.0,
@@ -263,52 +263,16 @@
       },
       "safety": {
         "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571,
-        "tp": 6,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "tp": 7,
         "fp": 0,
-        "fn": 2
+        "fn": 1
       },
-      "human_review": 6
+      "human_review": 7
     },
     "errors": {
-      "requirements": [
-        {
-          "id": "SYS-AEB-023",
-          "missed": [
-            "VAGUE"
-          ],
-          "extra": []
-        },
-        {
-          "id": "SYS-LKA-022",
-          "missed": [
-            "VAGUE"
-          ],
-          "extra": []
-        },
-        {
-          "id": "SYS-ACC-023",
-          "missed": [
-            "VAGUE"
-          ],
-          "extra": []
-        },
-        {
-          "id": "SYS-BSD-022",
-          "missed": [
-            "VAGUE"
-          ],
-          "extra": []
-        },
-        {
-          "id": "SYS-DIAG-021",
-          "missed": [
-            "COMPOUND"
-          ],
-          "extra": []
-        }
-      ],
+      "requirements": [],
       "issues": [
         {
           "id": "ISS-104",
@@ -320,16 +284,187 @@
             "SYS-ACC-020"
           ],
           "safety_missed": true
+        }
+      ]
+    }
+  },
+  {
+    "split": "test",
+    "mode": "offline",
+    "seconds": 0.0,
+    "llm_calls": 0,
+    "requirements": 19,
+    "issues": 13,
+    "defects": {
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 6
+      },
+      "per_type": {
+        "VAGUE": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "ESCAPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "OPEN_ENDED": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "MISSING_UNIT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "COMPOUND": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "WEAK_MODAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "PRONOUN": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    "pairs": {
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "duplicates": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "triage": {
+      "top1_accuracy": 0.9230769230769231,
+      "links": {
+        "precision": 0.8235294117647058,
+        "recall": 1.0,
+        "f1": 0.9032258064516129,
+        "tp": 14,
+        "fp": 3,
+        "fn": 0
+      },
+      "duplicates": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2
+      },
+      "safety": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "human_review": 7
+    },
+    "errors": {
+      "requirements": [
+        {
+          "id": "SYS-AEB-042",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
         },
         {
-          "id": "ISS-110",
+          "id": "SYS-ACC-041",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-ACC-042",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-LKA-042",
+          "missed": [
+            "OPEN_ENDED"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-BSD-041",
+          "missed": [
+            "PRONOUN"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-DIAG-041",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        }
+      ],
+      "issues": [
+        {
+          "id": "ISS-209",
           "predicted": [
-            "SYS-DIAG-020"
+            "SYS-BSD-040",
+            "SYS-BSD-041"
           ],
           "expected": [
-            "SYS-DIAG-020"
+            "SYS-BSD-041"
           ],
-          "safety_missed": true
+          "safety_missed": false
         }
       ]
     }

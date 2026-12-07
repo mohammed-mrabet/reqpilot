@@ -41,6 +41,11 @@ OPEN_ENDED = ["etc", "and so on", "and so forth", "among others", "including but
 WEAK_MODALS = ["should", "will", "must", "may", "could", "can", "might", "would"]
 PRONOUN_STARTS = ["it", "they", "this", "that", "these", "those", "he", "she"]
 
+# Verbes de comportement continu : sans aucune valeur, l'exigence n'a pas de critère d'acceptation.
+# Liste tirée de l'analyse des erreurs du jeu de validation (v0.2), pas du jeu de test.
+CONTINUOUS_VERBS = ["brake", "keep", "maintain", "follow", "stop", "track"]
+PERCEPTION_PHRASES = ["be visible", "be audible", "be perceptible"]
+
 # Unités physiques reconnues après un nombre
 UNITS = [
     "km/h", "m/s²", "m/s^2", "m/s2", "m/s", "rad/s", "deg/s", "°/s", "ms", "µs", "us", "min", "s", "h",
@@ -149,6 +154,18 @@ def check_requirement(req: Requirement) -> list[Finding]:
         add("PRONOUN", Severity.ERROR, f"Sujet « {first.group(1)} » : nommer explicitement le système concerné.",
             first.group(1))
 
+    if not any(f.rule == "VAGUE" for f in found) and not re.search(r"\d", text):
+        # seul le verbe principal compte (« shall brake… », pas « …when the brake pedal is pressed »)
+        m = re.search(r"\bshall\s+(?:not\s+)?(?:\w+ly\s+)?(\w+(?:\s+\w+)?)", text, re.I)
+        head = m.group(1).lower() if m else ""
+        response = head
+        verb = next((v for v in CONTINUOUS_VERBS if re.match(rf"{v}\b", head)), None)
+        phrase = next((p for p in PERCEPTION_PHRASES if p in response), None)
+        if verb or phrase:
+            add("VAGUE", Severity.ERROR,
+                f"Aucun critère mesurable pour « {verb or phrase} » : préciser une valeur (distance, délai, écart…).",
+                verb or phrase)
+
     if (nums := unitless_numbers(text)):
         add("MISSING_UNIT", Severity.ERROR, f"Valeur sans unité : {', '.join(nums)}.", nums[0])
 
@@ -159,6 +176,11 @@ def check_requirement(req: Requirement) -> list[Finding]:
             "shall … shall")
     elif re.search(r"\band\b", response, re.I) and len(_QTY.findall(response)) >= 2:
         add("COMPOUND", Severity.ERROR, "Deux contraintes chiffrées dans une seule exigence : la séparer.", "and")
+    elif (m := re.search(r"\bshall\s+(?:not\s+)?([a-z]+)\s+and\s+([a-z]+)\s+[a-z]", low)) \
+            and not m.group(1).endswith("ly"):
+        # deux actions sur un même objet (« shall log and transmit faults ») : deux vérifications distinctes
+        add("COMPOUND", Severity.ERROR, f"Deux actions « {m.group(1)} » et « {m.group(2)} » : une exigence par action.",
+            f"{m.group(1)} and {m.group(2)}")
 
     pattern = ears_pattern(text)
     if pattern in ("non conforme", "indésirable incomplet (sans « then »)") or "fin de phrase" in pattern:

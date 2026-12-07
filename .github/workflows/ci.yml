@@ -22,7 +22,7 @@ jobs:
         run: ruff check src tests app.py scripts
       - name: Tests (règles, traçabilité, ReqIF, agents avec LLM simulé, API)
         run: pytest -q
-      - name: Évaluation hors ligne (dev + held-out)
+      - name: Évaluation hors ligne (dev, validation, test)
         run: python -m reqpilot.evaluate --mode offline
       - uses: actions/upload-artifact@v4
         with:

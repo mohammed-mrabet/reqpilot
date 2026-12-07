@@ -127,7 +127,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Rapport HTML ReqPilot")
     p.add_argument("project")
     p.add_argument("--out", default="site/index.html")
-    p.add_argument("--mode", choices=["auto", "offline", "llm"], default="auto")
+    p.add_argument("--mode", choices=["auto", "offline", "llm", "replay"], default="auto")
     p.add_argument("--eval", help="rapport d'évaluation Markdown à inclure")
     a = p.parse_args(argv)
     analysis = analyze(load_project(a.project), mode=a.mode)

@@ -1,7 +1,8 @@
-"""Évaluation chiffrée sur les jeux annotés (dev et held-out), en mode hors ligne ou LLM.
+"""Évaluation chiffrée sur les jeux annotés (dev, validation, test), en mode hors ligne ou LLM.
 
     python -m reqpilot.evaluate --mode offline
-    python -m reqpilot.evaluate --mode llm        # demande GROQ_API_KEY
+    python -m reqpilot.evaluate --mode llm        # demande GROQ_API_KEY, remplit llm_cache/
+    python -m reqpilot.evaluate --mode replay     # rejoue llm_cache/ sans clé
 
 Mesures :
 - défauts d'exigence : précision, rappel et F1 par type et au total (micro) ;
@@ -148,11 +149,11 @@ def to_markdown(results: list[dict]) -> str:
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Évaluer ReqPilot sur les jeux annotés")
-    p.add_argument("--mode", choices=["offline", "llm"], default="offline")
+    p.add_argument("--mode", choices=["offline", "llm", "replay"], default="offline")
     p.add_argument("--data", default=str(ROOT / "data"))
     p.add_argument("--out", default=str(ROOT / "eval" / "results"))
     a = p.parse_args(argv)
-    results = [evaluate_split(s, a.mode, Path(a.data)) for s in ("dev", "heldout")]
+    results = [evaluate_split(s, a.mode, Path(a.data)) for s in ("dev", "validation", "test")]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"results_{a.mode}.json").write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -20,7 +20,7 @@ these those as when while if then than shall should will after before during int
 system vehicle ego""".split())
 
 # glossaire terrain -> vocabulaire de spécification, écrit à partir du jeu de développement SEULEMENT
-# (le jeu held-out mesure donc aussi ce que ce glossaire ne couvre pas)
+# (les jeux validation et test mesurent donc aussi ce que ce glossaire ne couvre pas)
 GLOSSARY = {
     "phantom": ["false"], "ghost": ["false"], "unexpected": ["false"], "sudden": ["false"],
     "overpass": ["bridge"], "led": ["light"], "blink": ["flash"], "blinking": ["flash"],

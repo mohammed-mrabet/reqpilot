@@ -33,9 +33,11 @@ def test_cli(tmp_path, capsys, monkeypatch):
 def test_evaluation_offline_numbers():
     from pathlib import Path
 
-    res = [evaluate_split(s, "offline", Path("data")) for s in ("dev", "heldout")]
-    dev, ho = res
+    res = [evaluate_split(s, "offline", Path("data")) for s in ("dev", "validation", "test")]
+    dev, val, test = res
     assert dev["defects"]["micro"]["f1"] == 1.0  # les règles ont été écrites sur dev
-    assert ho["defects"]["micro"]["recall"] < 1.0  # et ne généralisent pas tout : c'est attendu
+    assert val["defects"]["micro"]["f1"] == 1.0  # et corrigées après analyse des erreurs de validation
+    assert test["defects"]["micro"]["precision"] == 1.0  # pas de fausse alerte sur le jeu verrouillé
+    assert dev["pairs"]["conflicts"]["recall"] == 1.0
     assert dev["triage"]["safety"]["recall"] == 1.0
     assert "Sécurité" in to_markdown(res)

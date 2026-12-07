@@ -1,0 +1,144 @@
+{
+  "requirements": {
+    "SYS-AEB-020": [],
+    "SYS-AEB-021": [
+      "VAGUE"
+    ],
+    "SYS-AEB-022": [
+      "ESCAPE",
+      "VAGUE"
+    ],
+    "SW-AEB-120": [
+      "MISSING_UNIT"
+    ],
+    "SW-AEB-121": [
+      "PRONOUN"
+    ],
+    "SYS-ACC-020": [
+      "COMPOUND"
+    ],
+    "SYS-ACC-021": [
+      "WEAK_MODAL"
+    ],
+    "SYS-ACC-022": [],
+    "SW-ACC-220": [
+      "OPEN_ENDED"
+    ],
+    "SYS-LKA-020": [],
+    "SYS-LKA-021": [
+      "VAGUE"
+    ],
+    "SW-LKA-320": [],
+    "SYS-BSD-020": [],
+    "SYS-BSD-021": [
+      "VAGUE"
+    ],
+    "SYS-HMI-020": [],
+    "SYS-DIAG-020": [],
+    "SYS-AEB-023": [
+      "VAGUE"
+    ],
+    "SYS-LKA-022": [
+      "VAGUE"
+    ],
+    "SYS-ACC-023": [
+      "VAGUE"
+    ],
+    "SYS-BSD-022": [
+      "VAGUE"
+    ],
+    "SYS-DIAG-021": [
+      "COMPOUND"
+    ],
+    "SYS-ACC-024": []
+  },
+  "conflicts": [],
+  "duplicates": [],
+  "issues": {
+    "ISS-101": {
+      "linked": [
+        "SYS-AEB-020"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-102": {
+      "linked": [
+        "SW-AEB-120"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-103": {
+      "linked": [
+        "SYS-ACC-020"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-104": {
+      "linked": [
+        "SYS-ACC-020"
+      ],
+      "duplicate_of": "ISS-103",
+      "safety_relevant": true
+    },
+    "ISS-105": {
+      "linked": [
+        "SYS-ACC-022"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-106": {
+      "linked": [
+        "SYS-LKA-020",
+        "SW-LKA-320"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-107": {
+      "linked": [
+        "SYS-BSD-020"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-108": {
+      "linked": [
+        "SYS-HMI-020"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-109": {
+      "linked": [
+        "SYS-DIAG-020"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-110": {
+      "linked": [
+        "SYS-DIAG-020"
+      ],
+      "duplicate_of": "ISS-109",
+      "safety_relevant": true
+    },
+    "ISS-111": {
+      "linked": [
+        "SYS-LKA-021"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-112": {
+      "linked": [
+        "SYS-AEB-021"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    }
+  }
+}

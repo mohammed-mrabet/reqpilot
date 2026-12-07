@@ -1,0 +1,146 @@
+{
+  "requirements": {
+    "SYS-AEB-040": [],
+    "SYS-AEB-041": [],
+    "SYS-AEB-042": [
+      "VAGUE"
+    ],
+    "SYS-AEB-043": [],
+    "SYS-AEB-044": [],
+    "SW-AEB-140": [],
+    "SW-AEB-141": [],
+    "SYS-ACC-040": [],
+    "SYS-ACC-041": [
+      "VAGUE"
+    ],
+    "SYS-ACC-042": [
+      "VAGUE"
+    ],
+    "SW-ACC-240": [
+      "COMPOUND"
+    ],
+    "SYS-LKA-040": [],
+    "SYS-LKA-041": [
+      "WEAK_MODAL"
+    ],
+    "SYS-LKA-042": [
+      "OPEN_ENDED"
+    ],
+    "SYS-BSD-040": [],
+    "SYS-BSD-041": [
+      "PRONOUN"
+    ],
+    "SYS-HMI-040": [],
+    "SYS-DIAG-040": [
+      "MISSING_UNIT"
+    ],
+    "SYS-DIAG-041": [
+      "VAGUE"
+    ]
+  },
+  "conflicts": [
+    [
+      "SYS-AEB-040",
+      "SYS-AEB-041"
+    ],
+    [
+      "SYS-AEB-043",
+      "SYS-AEB-044"
+    ]
+  ],
+  "duplicates": [],
+  "issues": {
+    "ISS-201": {
+      "linked": [
+        "SYS-AEB-040",
+        "SYS-AEB-041"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-202": {
+      "linked": [
+        "SYS-AEB-043"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-203": {
+      "linked": [
+        "SYS-AEB-043"
+      ],
+      "duplicate_of": "ISS-202",
+      "safety_relevant": true
+    },
+    "ISS-204": {
+      "linked": [
+        "SYS-ACC-040"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-205": {
+      "linked": [
+        "SYS-LKA-040"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-206": {
+      "linked": [
+        "SYS-LKA-040"
+      ],
+      "duplicate_of": "ISS-205",
+      "safety_relevant": true
+    },
+    "ISS-207": {
+      "linked": [
+        "SYS-LKA-041"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-208": {
+      "linked": [
+        "SYS-BSD-040"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-209": {
+      "linked": [
+        "SYS-BSD-041"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-210": {
+      "linked": [
+        "SYS-HMI-040"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-211": {
+      "linked": [
+        "SYS-DIAG-040"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-212": {
+      "linked": [
+        "SW-AEB-140"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-213": {
+      "linked": [
+        "SW-ACC-240"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    }
+  }
+}

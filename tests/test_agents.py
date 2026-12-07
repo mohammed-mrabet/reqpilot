@@ -33,8 +33,9 @@ def test_critic_loop_retries_then_accepts(fake_llm):
 def test_llm_defect_without_real_evidence_is_dropped(fake_llm):
     answer = {"defects": [{"type": "VAGUE", "evidence": "safe distance", "explanation": "x"},
                           {"type": "PRONOUN", "evidence": "they", "explanation": "invented"}],
-              "rewrite": "The ACC system shall follow the preceding vehicle at a time gap of [TBD: gap]."}
-    r = review_requirement(Requirement(id="R", text="The ACC system shall follow the preceding vehicle at a safe distance."),
+              "rewrite": "The ACC system shall select the preceding vehicle as target within [TBD: distance] m."}
+    # verbe hors de la liste « comportement continu » : seules les règles du LLM peuvent signaler VAGUE ici
+    r = review_requirement(Requirement(id="R", text="The ACC system shall select the preceding vehicle at a safe distance."),
                            fake_llm({"LLMReview": [answer]}))
     rules = {f.rule: f.source for f in r.findings}
     assert rules.get("VAGUE") == "llm" and "PRONOUN" not in rules

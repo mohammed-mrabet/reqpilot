@@ -3,7 +3,7 @@
 ![CI](https://github.com/mohammed-mrabet/reqpilot/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![LangGraph](https://img.shields.io/badge/agents-LangGraph-1C3C3C) ![Groq](https://img.shields.io/badge/LLM-Groq-orange) ![ReqIF](https://img.shields.io/badge/import%2Fexport-ReqIF-6b7280) ![Licence](https://img.shields.io/badge/licence-MIT-475569)
 
-> **EN** — AI agent for automotive ADAS requirements engineering: checks each requirement against writing rules and the EARS syntax, finds conflicting and duplicated requirements, audits traceability (orphans, broken links, untested requirements, ASIL downgrades), and triages test anomalies (linked requirements, duplicates, safety relevance with mandatory human review). Deterministic rules form a safe baseline; an LLM (Groq, LangGraph) adds understanding under a deterministic critic that forbids invented values. ReqIF import/export (DOORS, Polarion).
+> **EN** — AI agent for automotive ADAS requirements engineering: checks each requirement against writing rules and the EARS syntax, finds conflicting and duplicated requirements, audits traceability (orphans, broken links, untested requirements, ASIL downgrades), and triages test anomalies (linked requirements, duplicates, safety relevance with mandatory human review). Deterministic rules form a safe baseline; an LLM (Groq, LangGraph) adds understanding under a deterministic critic that forbids invented values. ReqIF and CSV import (DOORS, Polarion, Jira); disk cache of LLM answers for reproducible, key-free replays. Evaluated on dev / validation / locked test splits.
 
 ### 👉 [Voir la démo en ligne](https://mohammed-mrabet.github.io/reqpilot/) — s'ouvre instantanément, sans compte
 
@@ -22,6 +22,7 @@ ReqPilot fait une première passe automatique et **laisse toujours la décision 
 | | « The AEB system *should* detect… » → WEAK_MODAL | règles |
 | **Structure EARS** | When / While / If-then / Where / ubiquitaire, condition mal placée | règles |
 | **Conflits** | SYS-AEB-002 (freinage piéton en 200 ms) contre SYS-AEB-006 (même cas, 500 ms) | similarité + LLM |
+| | SYS-AEB-009 (« shall not brake » sous 5 km/h) contre SYS-AEB-006 (freiner pour un piéton à moins de 15 m, sans limite de vitesse) | logique : shall / shall not |
 | **Doublons** | SYS-LKA-001 et SYS-LKA-005 : même exigence, autres mots | similarité |
 | **Traçabilité** | exigence logicielle orpheline, parent inexistant, exigence sans test | graphe |
 | **Sécurité fonctionnelle** | SW-AEB-105 en ASIL B sous un parent ASIL D → décomposition à justifier | graphe |
@@ -51,25 +52,32 @@ flowchart LR
 
 ## Résultats
 
-Évaluation sur 69 exigences et 42 anomalies annotées à la main, séparées en deux jeux :
+Évaluation sur 88 exigences et 55 anomalies annotées à la main, en trois jeux, comme pour un modèle d'apprentissage :
 - **dev** (47 exigences, 30 anomalies) : sert à écrire les règles, le glossaire et les seuils ;
-- **held-out** (22 exigences, 12 anomalies) : autres tournures, jamais utilisé pour régler l'outil. Il contient aussi des défauts **sans mot-clé** (« at a safe distance », « in the centre of the lane », « visible to the driver ») qu'une liste de termes ne peut pas voir.
+- **validation** (22 / 12) : autres tournures, dont des défauts **sans mot-clé** (« at a safe distance », « visible to the driver »). Appelé « held-out » en v0.1 ; ses erreurs ont ensuite servi à choisir les améliorations de la v0.2, il ne mesure donc plus la généralisation ;
+- **test** (19 / 13) : écrit **avant** les améliorations de la v0.2, jamais regardé pendant le réglage, évalué une seule fois à la fin. **C'est le seul chiffre de généralisation à retenir.** Son empreinte SHA-1 est enregistrée dans [`data/test_set.sha1`](data/test_set.sha1) et vérifiée par un test : on ne peut pas le retoucher sans que ça se voie.
 
-| Mesure | Règles – dev | Règles – held-out | LLM – dev | LLM – held-out |
-|---|---|---|---|---|
-| Défauts d'exigence : précision | 100 % | 100 % | à mesurer | à mesurer |
-| Défauts d'exigence : rappel | 100 % | **67 %** | à mesurer | à mesurer |
-| Conflits trouvés / fausses alertes | 2 sur 2 / 0 | – / 0 | à mesurer | à mesurer |
-| Anomalie → bonne exigence en tête | 93 % | 92 % | à mesurer | à mesurer |
-| Doublons d'anomalies trouvés | 4 sur 4 (1 fausse alerte) | **0 sur 2** | à mesurer | à mesurer |
-| **Anomalies de sécurité signalées (rappel)** | **100 %** | **75 %** | à mesurer | à mesurer |
+Mode hors ligne (règles seules), v0.1 → v0.2 :
 
-Rapport complet : [`eval/results/report_offline.md`](eval/results/report_offline.md). La colonne LLM se remplit avec `make eval-llm` (clé Groq gratuite).
+| Mesure | dev | validation (réglage) | **test (verrouillé)** |
+|---|---|---|---|
+| Défauts d'exigence : précision | 100 % → 100 % | 100 % → 100 % | **100 % → 100 %** |
+| Défauts d'exigence : rappel | 100 % → 100 % | 67 % → 100 % | **33 % → 33 %** |
+| Conflits trouvés (fausses alertes) | 2/3 → 3/3 (0) | – (0) | **1/2 → 2/2 (0)** |
+| Anomalie → bonne exigence en tête | 93 % | 92 % | **92 %** |
+| Doublons d'anomalies trouvés | 4/4 (1 fausse alerte) | 0/2 | **0/2 (1 fausse alerte)** |
+| **Anomalies de sécurité signalées (rappel)** | 100 % → 100 % | 75 % → 88 % | **100 % → 100 %** |
+| Sécurité : précision | 88 % | 100 % | **100 %** |
+
+Rapport complet : [`eval/results/report_offline.md`](eval/results/report_offline.md) ; chiffres v0.1 : [`eval/results/baseline_v0.1.json`](eval/results/baseline_v0.1.json). Le mode LLM se mesure avec `make eval-llm` (clé Groq gratuite).
 
 **Ce que montrent ces chiffres**
-- **Les règles sont précises mais ne généralisent pas tout.** Aucune fausse alerte, mais sur le held-out elles ratent les 4 exigences vagues sans mot-clé et l'exigence composée sans second « shall » : rappel de 67 %. C'est exactement le rôle prévu pour le LLM.
-- **Le point le plus important : 2 anomalies de sécurité manquées sur le held-out.** Ce sont deux doublons reformulés (« Cut-in vehicle ignored by ACC », « Undervoltage reaction missing ») que la similarité de texte ne rapproche pas de leur original. Un outil de tri ne doit pas être mis en production avec un rappel sécurité de 75 % : c'est la première chose à mesurer en mode LLM.
-- **Biais à connaître.** Le jeu de données est fictif et petit, et le même auteur a écrit les deux jeux. Le held-out mesure la généralisation de façon encore optimiste ; seul un vrai référentiel d'exigences donnerait une mesure fiable.
+- **Les conflits logiques généralisent.** La nouvelle détection « shall » contre « shall not » dans des situations qui se recouvrent (plages de vitesse compatibles, condition incluse) trouve les 2 conflits du test sans fausse alerte. Elle a aussi révélé un conflit réel que j'avais oublié d'annoter dans le dev (SYS-AEB-006 / SYS-AEB-009) : l'annotation a été corrigée et le changement est expliqué dans `make_dataset.py`.
+- **Les nouvelles règles de défauts ne généralisent pas.** Elles corrigent toutes les erreurs de la validation (67 % → 100 %) mais le rappel du test reste à 33 % : « adapt to the traffic situation », « decelerate gently », « monitor permanently » utilisent d'autres mots. Une liste de termes atteint vite sa limite ; c'est le rôle du LLM. **Je n'ai rien modifié après avoir vu ces erreurs** : toute correction demanderait un nouveau jeu de test.
+- **Aucune fausse alerte sur les défauts, dans aucun jeu.** Pour un outil de relecture, c'est ce qui le rend utilisable : un ingénieur ignore vite un outil qui crie au loup.
+- **Sécurité.** Une anomalie qui touche la même exigence qu'une anomalie de sécurité est désormais traitée comme telle (le même défaut ne change pas de gravité selon les mots du testeur). Reste un oubli en validation : un doublon reformulé rattaché à une autre exigence.
+- **Doublons d'anomalies reformulés : non résolus.** Un vrai doublon reformulé a une similarité de mots de 0,13, alors que deux anomalies différentes sur la même exigence atteignent 0,32 dans le dev. Aucun seuil ne les sépare : je n'ai pas forcé un réglage qui aurait cassé le dev. Il faut une similarité de sens (embeddings ou LLM).
+- **Biais à connaître.** Les données sont fictives et petites, et le même auteur a écrit les trois jeux. Même le test reste optimiste ; seul un vrai référentiel d'exigences donnerait une mesure fiable.
 
 ## Démarrage rapide
 
@@ -81,11 +89,13 @@ cp .env.example .env        # facultatif : clé Groq gratuite (https://console.g
 reqpilot check "The LKA system shall keep the vehicle in the centre of the lane."
 reqpilot analyze data/novadrive_dev.json --json out.json
 reqpilot export data/novadrive_dev.json reviewed.reqif   # ReqIF avec un attribut ReqPilot.Findings
-streamlit run app.py        # interface web : une exigence ou un projet (JSON ou ReqIF)
+reqpilot analyze examples/doors_export.csv --issues examples/jira_issues.csv   # exports CSV
+streamlit run app.py        # interface web : une exigence ou un projet (JSON, ReqIF ou CSV)
 uvicorn reqpilot.api:app    # API REST, documentation sur /docs
-make test                   # 41 tests
+make test                   # 53 tests
 make eval                   # évaluation hors ligne -> eval/results/
-make eval-llm               # évaluation LLM (GROQ_API_KEY)
+make eval-llm               # évaluation LLM (GROQ_API_KEY) ; réponses enregistrées dans llm_cache/
+make eval-replay            # rejoue llm_cache/ sans clé ni réseau
 ```
 
 Sans clé, `reqpilot` passe automatiquement en mode hors ligne. Avec Docker : `make docker`.
@@ -93,6 +103,7 @@ Sans clé, `reqpilot` passe automatiquement en mode hors ligne. Avec Docker : `m
 ## Formats
 
 - **JSON** : voir [`data/novadrive_dev.json`](data/novadrive_dev.json) (exigences, tests, anomalies).
+- **CSV** : exports DOORS, Polarion, Excel (exigences) et Jira (anomalies). Les noms de colonnes courants sont reconnus (« Object Text », « Summary », « Issue key », « Derived From »…), ainsi que le séparateur (`,` `;` tabulation). Exemples dans [`examples/`](examples/).
 - **ReqIF** (OMG 1.2), format d'échange de DOORS, Polarion ou Jama : import des objets, des attributs texte et XHTML et des relations « derived from » ; export avec les défauts trouvés dans l'attribut `ReqPilot.Findings`, pour les réimporter dans l'outil d'origine.
 
 ## Structure
@@ -100,28 +111,31 @@ Sans clé, `reqpilot` passe automatiquement en mode hors ligne. Avec Docker : `m
 ```
 src/reqpilot/
   rules.py          règles de qualité et structure EARS (déterministes, avec preuves)
-  consistency.py    conflits et doublons (valeurs masquées + similarité TF-IDF)
+  consistency.py    conflits chiffrés, conflits logiques (shall / shall not) et doublons
   traceability.py   orphelines, liens cassés, exigences sans test, ASIL dégradé
   retrieval.py      recherche BM25 + glossaire terrain -> spécification
   triage.py         tri des anomalies : liens, doublons, sécurité, ASIL hérité
   agents.py         graphes LangGraph : revue avec boucle critique, liens par LLM
-  llm.py · prompts.py   Groq en sortie structurée, limiteur de débit, mode hors ligne
+  llm.py · prompts.py   Groq en sortie structurée, limiteur de débit, cache disque, modes offline / replay
   reqif.py          import / export ReqIF
+  csv_io.py         import CSV (DOORS, Polarion, Jira)
   pipeline.py       analyse complète d'un projet
-  evaluate.py       évaluation chiffrée dev / held-out
+  evaluate.py       évaluation chiffrée dev / validation / test
   report.py         rapport HTML autonome (la démo en ligne)
   api.py · cli.py   API FastAPI et ligne de commande
 app.py              interface Streamlit
-data/               jeux fictifs annotés (générés par scripts/make_dataset.py)
-tests/              41 tests, dont les agents avec un LLM simulé
+data/               jeux fictifs annotés dev / validation / test (scripts/make_dataset.py)
+examples/           exports CSV d'exemple (DOORS, Jira)
+tests/              53 tests, dont les agents avec un LLM simulé et le cache
 ```
 
 ## Limites et suite
 
 - Exigences en anglais uniquement (c'est la langue habituelle des spécifications automobiles).
-- Pas de lien avec un outil réel (Jira, Polarion) : seulement des fichiers JSON et ReqIF.
-- La détection de conflits ne voit que les contradictions chiffrées entre exigences proches. Les conflits logiques (« shall brake » contre « shall not brake » dans des états qui se recouvrent) demanderaient une modélisation formelle.
-- Suite possible : évaluation du mode LLM, recherche sémantique (embeddings) pour les doublons d'anomalies reformulés, prise en compte des normes internes du client.
+- Pas de connexion directe à un outil (API Jira, Polarion) : import de fichiers JSON, ReqIF et CSV.
+- Les conflits logiques ne comparent que la plage de vitesse et les mots de la condition. Des états plus riches (modes, signaux, durées) demanderaient une modélisation formelle.
+- **Cache LLM** : chaque réponse est enregistrée sous l'empreinte de (modèle, schéma, prompts). Avec une température de 0, relancer une analyse ne coûte aucun appel, et `--mode replay` rejoue les réponses sans clé : on peut publier des résultats LLM reproductibles. Si un prompt change, la réponse n'est plus dans le cache et il faut relancer avec une clé.
+- Suite possible : évaluation du mode LLM sur le test verrouillé, similarité de sens (embeddings) pour les doublons d'anomalies, nouveau jeu de test écrit par une autre personne.
 
 ---
 

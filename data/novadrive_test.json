@@ -1,0 +1,325 @@
+{
+  "name": "NovaDrive ADAS (fictif) – test",
+  "requirements": [
+    {
+      "id": "SYS-AEB-040",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When an oncoming vehicle is detected in the ego lane with a TTC below 2.0 s, the AEB system shall apply a deceleration of at least 7 m/s²."
+    },
+    {
+      "id": "SYS-AEB-041",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When an oncoming vehicle is detected in the ego lane with a TTC below 2.0 s, the AEB system shall apply a deceleration of at least 4 m/s²."
+    },
+    {
+      "id": "SYS-AEB-042",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [],
+      "text": "The AEB system shall inform the driver about the reason of each intervention in an understandable manner."
+    },
+    {
+      "id": "SYS-AEB-043",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "While the trailer mode is active, the AEB system shall not apply emergency braking."
+    },
+    {
+      "id": "SYS-AEB-044",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When an obstacle is detected below 10 m while the trailer mode is active, the AEB system shall apply emergency braking within 300 ms."
+    },
+    {
+      "id": "SW-AEB-140",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [
+        "SYS-AEB-040"
+      ],
+      "text": "The arbitration module shall forward the AEB deceleration request to the brake system within 40 ms."
+    },
+    {
+      "id": "SW-AEB-141",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "A",
+      "parents": [
+        "SYS-AEB-043"
+      ],
+      "text": "The trailer detection function shall set the trailer flag when a trailer is connected."
+    },
+    {
+      "id": "SYS-ACC-040",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "While ACC is active and the road is wet, the ACC system shall increase the time gap by 0.5 s."
+    },
+    {
+      "id": "SYS-ACC-041",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "The ACC system shall adapt its behaviour to the traffic situation."
+    },
+    {
+      "id": "SYS-ACC-042",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "The ACC system shall decelerate gently when approaching a slower vehicle."
+    },
+    {
+      "id": "SW-ACC-240",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [
+        "SYS-ACC-040"
+      ],
+      "text": "The rain sensor interface shall report the wiper status every 100 ms and the rain intensity every 500 ms."
+    },
+    {
+      "id": "SYS-LKA-040",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "If the lane markings are lost for more than 1 s, then the LKA system shall return the steering control to the driver within 200 ms."
+    },
+    {
+      "id": "SYS-LKA-041",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "The LKA system ought to limit the steering rate to 10 deg/s."
+    },
+    {
+      "id": "SYS-LKA-042",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "QM",
+      "parents": [],
+      "text": "The LKA system shall warn the driver about lane departure, road edges, construction zones, and similar situations."
+    },
+    {
+      "id": "SYS-BSD-040",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "When the driver opens a door while a cyclist approaches from behind within 30 m, the BSD system shall activate the exit warning within 200 ms."
+    },
+    {
+      "id": "SYS-BSD-041",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "Their warning shall be repeated every 2 s while the hazard remains."
+    },
+    {
+      "id": "SYS-HMI-040",
+      "level": "SYS",
+      "feature": "HMI",
+      "asil": "QM",
+      "parents": [],
+      "text": "The ADAS HMI shall display the AEB status icon with a minimum height of 8 mm."
+    },
+    {
+      "id": "SYS-DIAG-040",
+      "level": "SYS",
+      "feature": "DIAG",
+      "asil": "B",
+      "parents": [],
+      "text": "The ADAS ECU shall detect a camera failure within 500."
+    },
+    {
+      "id": "SYS-DIAG-041",
+      "level": "SYS",
+      "feature": "DIAG",
+      "asil": "B",
+      "parents": [],
+      "text": "The ADAS ECU shall monitor all sensors permanently."
+    }
+  ],
+  "tests": [
+    {
+      "id": "TC-140",
+      "verifies": [
+        "SYS-AEB-040",
+        "SW-AEB-140"
+      ]
+    },
+    {
+      "id": "TC-141",
+      "verifies": [
+        "SYS-AEB-041"
+      ]
+    },
+    {
+      "id": "TC-142",
+      "verifies": [
+        "SYS-AEB-042"
+      ]
+    },
+    {
+      "id": "TC-143",
+      "verifies": [
+        "SYS-AEB-043",
+        "SW-AEB-141"
+      ]
+    },
+    {
+      "id": "TC-144",
+      "verifies": [
+        "SYS-AEB-044"
+      ]
+    },
+    {
+      "id": "TC-240",
+      "verifies": [
+        "SYS-ACC-040",
+        "SW-ACC-240"
+      ]
+    },
+    {
+      "id": "TC-241",
+      "verifies": [
+        "SYS-ACC-041"
+      ]
+    },
+    {
+      "id": "TC-242",
+      "verifies": [
+        "SYS-ACC-042"
+      ]
+    },
+    {
+      "id": "TC-340",
+      "verifies": [
+        "SYS-LKA-040"
+      ]
+    },
+    {
+      "id": "TC-341",
+      "verifies": [
+        "SYS-LKA-041"
+      ]
+    },
+    {
+      "id": "TC-342",
+      "verifies": [
+        "SYS-LKA-042"
+      ]
+    },
+    {
+      "id": "TC-440",
+      "verifies": [
+        "SYS-BSD-040"
+      ]
+    },
+    {
+      "id": "TC-441",
+      "verifies": [
+        "SYS-BSD-041"
+      ]
+    },
+    {
+      "id": "TC-540",
+      "verifies": [
+        "SYS-DIAG-040"
+      ]
+    },
+    {
+      "id": "TC-541",
+      "verifies": [
+        "SYS-DIAG-041"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-201",
+      "title": "AEB too weak against oncoming car",
+      "description": "Head-on scenario with a TTC of 1.8 s: the measured deceleration was only 4.5 m/s²."
+    },
+    {
+      "id": "ISS-202",
+      "title": "Emergency braking while towing a trailer",
+      "description": "Trailer connected: AEB braked hard at 70 km/h because of a sign gantry over the road."
+    },
+    {
+      "id": "ISS-203",
+      "title": "AEB intervened with a caravan attached",
+      "description": "With the caravan hitched, an emergency braking was triggered on the highway."
+    },
+    {
+      "id": "ISS-204",
+      "title": "Time gap not increased on wet road",
+      "description": "Rain detected and wipers on, but ACC kept the 1.5 s gap."
+    },
+    {
+      "id": "ISS-205",
+      "title": "Steering not returned when lines disappear",
+      "description": "Lane lines faded for 2 s in a tunnel and LKA continued steering for 900 ms."
+    },
+    {
+      "id": "ISS-206",
+      "title": "LKA keeps control in tunnel without markings",
+      "description": "No lane markings in the tunnel section: LKA did not give the steering back to the driver."
+    },
+    {
+      "id": "ISS-207",
+      "title": "Steering rate too high",
+      "description": "The steering wheel moved at 18 deg/s during an LKA intervention."
+    },
+    {
+      "id": "ISS-208",
+      "title": "Exit warning missing for cyclist",
+      "description": "Rear door opened with a cyclist 20 m behind: no exit warning was given."
+    },
+    {
+      "id": "ISS-209",
+      "title": "Exit warning not repeated",
+      "description": "The exit warning is shown once and never repeated although the cyclist is still approaching."
+    },
+    {
+      "id": "ISS-210",
+      "title": "AEB icon too small",
+      "description": "The AEB status icon measures 5 mm in height on the cluster."
+    },
+    {
+      "id": "ISS-211",
+      "title": "Camera fault detected late",
+      "description": "Camera unplugged: the failure was detected after 2 s."
+    },
+    {
+      "id": "ISS-212",
+      "title": "Brake request forwarded late by arbitration",
+      "description": "The AEB deceleration request reaches the brake system after 65 ms."
+    },
+    {
+      "id": "ISS-213",
+      "title": "Rain intensity not reported",
+      "description": "The rain sensor interface never sends the rain intensity value."
+    }
+  ]
+}

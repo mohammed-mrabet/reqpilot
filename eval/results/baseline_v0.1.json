@@ -1,0 +1,35 @@
+{
+ "dev": {
+  "defects_p": 1.0,
+  "defects_r": 1.0,
+  "conflicts_r": 0.6666666666666666,
+  "conflicts_fp": 0,
+  "top1": 0.9333333333333333,
+  "dups_r": 1.0,
+  "dups_fp": 1,
+  "safety_r": 1.0,
+  "safety_p": 0.875
+ },
+ "validation": {
+  "defects_p": 1.0,
+  "defects_r": 0.6666666666666666,
+  "conflicts_r": 1.0,
+  "conflicts_fp": 0,
+  "top1": 0.9166666666666666,
+  "dups_r": 0.0,
+  "dups_fp": 0,
+  "safety_r": 0.75,
+  "safety_p": 1.0
+ },
+ "test": {
+  "defects_p": 1.0,
+  "defects_r": 0.3333333333333333,
+  "conflicts_r": 0.5,
+  "conflicts_fp": 0,
+  "top1": 0.9230769230769231,
+  "dups_r": 0.0,
+  "dups_fp": 1,
+  "safety_r": 1.0,
+  "safety_p": 1.0
+ }
+}

@@ -65,8 +65,88 @@ def candidate_pairs(reqs: list[Requirement]) -> list[dict]:
     return pairs
 
 
+# --- conflits logiques : « shall » contre « shall not » dans des situations qui se recouvrent ----
+
+_STOP = set("""a an the of to in on at for with by from and or is are be been it its this that when while if then
+than shall not system vehicle within after before any each all""".split())
+_SPEED = re.compile(r"speed[^,.]*?\b(below|under|above|over|between)\s+(-?\d+(?:[.,]\d+)?)\s*(?:km/h)?"
+                    r"(?:\s+and\s+(-?\d+(?:[.,]\d+)?)\s*km/h)?", re.I)
+
+
+def _stem(w: str) -> str:
+    for suf in ("ing", "ed", "es", "s"):
+        if len(w) > 4 and w.endswith(suf):
+            return w[: -len(suf)]
+    return w
+
+
+def _words(text: str) -> set[str]:
+    return {_stem(w) for w in re.findall(r"[a-z]+", _MASK.sub(" ", text.lower())) if w not in _STOP}
+
+
+def speed_interval(text: str) -> tuple[float, float]:
+    """Plage de vitesse où l'exigence s'applique ; sans condition de vitesse : toutes les vitesses."""
+    m = _SPEED.search(text)
+    if not m or " or " in text[m.start(): m.end() + 25].lower():
+        return (float("-inf"), float("inf"))
+    kind, x, y = m.group(1).lower(), float(m.group(2).replace(",", ".")), m.group(3)
+    if kind in ("below", "under"):
+        return (float("-inf"), x)
+    if kind in ("above", "over"):
+        return (x, float("inf"))
+    return (x, float(y.replace(",", "."))) if y else (float("-inf"), float("inf"))
+
+
+def split_condition(text: str) -> tuple[str, str]:
+    """(condition, réponse) : ce qui précède « the X shall » et ce qui suit « shall (not) »."""
+    parts = re.split(r"\bshall\b(?:\s+not\b)?", text, maxsplit=1, flags=re.I)
+    if len(parts) < 2:
+        return "", text
+    before, after = parts
+    cond = before.rsplit(",", 1)[0] if "," in before else ""
+    trailing = re.search(r"\b(when|while|if|after)\b(.*)$", after, re.I)
+    if trailing:
+        cond += " " + trailing.group(2)
+        after = after[: trailing.start()]
+    return cond, after
+
+
+def logical_conflicts(reqs: list[Requirement]) -> list[tuple[str, str, str]]:
+    """Paires (interdite, imposée, explication) : une exigence interdit ce qu'une autre impose dans une
+    situation qui peut se produire en même temps (vitesses compatibles, condition incluse)."""
+    out = []
+    for a, b in combinations(reqs, 2):
+        if a.feature != b.feature or a.level != b.level:
+            continue
+        neg_a, neg_b = bool(re.search(r"\bshall not\b", a.text, re.I)), bool(re.search(r"\bshall not\b", b.text, re.I))
+        if neg_a == neg_b:
+            continue
+        neg, pos = (a, b) if neg_a else (b, a)
+        cond_n, act_n = split_condition(neg.text)
+        _, act_p = split_condition(pos.text)
+        wa, wp = _words(act_n), _words(act_p)
+        if not wa or len(wa & wp) / len(wa | wp) < 0.5:
+            continue
+        lo1, hi1 = speed_interval(neg.text)
+        lo2, hi2 = speed_interval(pos.text)
+        if max(lo1, lo2) >= min(hi1, hi2):
+            continue  # plages de vitesse disjointes : pas de situation commune
+        cond_words = _words(_SPEED.sub(" ", cond_n))
+        if cond_words - _words(pos.text):
+            continue  # la situation interdite n'est pas incluse dans celle de l'autre exigence
+        out.append((neg.id, pos.id, "situation commune possible"))
+    return out
+
+
 def check_consistency(reqs: list[Requirement]) -> list[Finding]:
     findings = []
+    for neg, pos, _ in logical_conflicts(reqs):
+        for rid, other in ((neg, pos), (pos, neg)):
+            findings.append(Finding(
+                requirement_id=rid, rule="CONFLICT", severity=Severity.ERROR, related=[other],
+                message=f"Conflit logique avec {other} : l'une impose ce que l'autre interdit dans une situation "
+                        "qui peut se produire (vitesses compatibles, condition incluse).",
+                evidence="shall / shall not"))
     for p in candidate_pairs(reqs):
         if p["differing_units"] and p["similarity"] >= CONFLICT_THRESHOLD:
             units = ", ".join(p["differing_units"])

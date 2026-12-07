@@ -1,0 +1,3 @@
+Issue key,Summary,Description,Priority
+PA-12,No acoustic warning when reversing,"Reverse gear engaged, wall at 1 m: no sound was emitted.",High
+PA-13,Distance not updated,The ultrasonic distance stays frozen for 400 ms.,Medium

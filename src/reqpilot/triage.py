@@ -112,4 +112,26 @@ def triage_offline(project: Project) -> list[IssueTriage]:
             issue_id=issue.id, linked_requirements=linked, candidates=cands[issue.id][:5],
             duplicate_of=dups.get(issue.id), safety_relevant=safety,
             human_review_required=safety or top_score < LOW_CONFIDENCE_SCORE, reasons=reasons))
-    return out
+    return propagate_safety(out)
+
+
+def propagate_safety(triages: list[IssueTriage]) -> list[IssueTriage]:
+    """Une anomalie qui touche la même exigence principale qu'une anomalie déjà jugée « sécurité »,
+    ou qui en est le doublon, est relue comme telle : le même défaut ne change pas de gravité selon
+    les mots choisis par le testeur."""
+    flagged = {t.issue_id: t for t in triages if t.safety_relevant}
+    by_req: dict[str, list[str]] = {}
+    for t in flagged.values():
+        if t.linked_requirements:
+            by_req.setdefault(t.linked_requirements[0], []).append(t.issue_id)
+    for t in triages:
+        if t.safety_relevant:
+            continue
+        via = flagged.get(t.duplicate_of or "") and [t.duplicate_of]
+        if not via and t.linked_requirements:
+            via = by_req.get(t.linked_requirements[0])
+        if via:
+            t.safety_relevant = True
+            t.human_review_required = True
+            t.reasons.append(f"même exigence ou doublon qu'une anomalie de sécurité : {', '.join(via)}")
+    return triages

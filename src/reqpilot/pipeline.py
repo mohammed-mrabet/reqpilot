@@ -92,24 +92,39 @@ def analyze(project: Project, mode: str = "auto", llm: StructuredLLM | None = No
     if llm is None:
         consistency = check_consistency(project.requirements)
     else:
-        dups = [f for f in check_consistency(project.requirements) if f.rule == "DUPLICATE"]
+        # doublons et conflits logiques (shall / shall not) restent aux règles ; le LLM juge les conflits chiffrés
+        dups = [f for f in check_consistency(project.requirements)
+                if f.rule == "DUPLICATE" or f.evidence == "shall / shall not"]
         conflicts, notes = _llm_conflicts(project, llm)
         consistency = conflicts + dups
     triage = triage_offline(project)
     if llm is not None and project.issues:
         triage = refine_triage_with_llm(triage, project.issues, project.requirements, llm, effective_asil(project))
-    return Analysis(project=project, mode="llm" if llm else "offline", reviews=reviews, consistency=consistency,
+    used = ("replay" if getattr(llm, "replay", False) else "llm") if llm else "offline"
+    return Analysis(project=project, mode=used, reviews=reviews, consistency=consistency,
                     traceability=check_traceability(project), triage=triage, coverage=coverage(project),
                     matrix=matrix(project), llm_calls=getattr(llm, "calls", 0), notes=notes)
 
 
-def load_project(path: str | Path) -> Project:
+def load_project(path: str | Path, issues: str | Path | None = None) -> Project:
+    """Charge un projet JSON, ReqIF ou CSV ; `issues` ajoute des anomalies lues dans un CSV (export Jira)."""
     path = Path(path)
-    if path.suffix.lower() in (".reqif", ".xml"):
+    suffix = path.suffix.lower()
+    if suffix == ".csv":
+        from .csv_io import read_project_csv
+
+        return read_project_csv(path, issues)
+    if suffix in (".reqif", ".xml"):
         from .reqif import read_reqif
 
-        return read_reqif(path)
-    return Project(**json.loads(path.read_text(encoding="utf-8")))
+        project = read_reqif(path)
+    else:
+        project = Project(**json.loads(path.read_text(encoding="utf-8")))
+    if issues:
+        from .csv_io import read_issues_csv
+
+        project.issues = project.issues + read_issues_csv(issues)
+    return project
 
 
 __all__ = ["Analysis", "analyze", "load_project", "CONFLICT_THRESHOLD"]

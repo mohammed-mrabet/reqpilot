@@ -5,10 +5,13 @@ l'IHM et le diagnostic. Les exigences contiennent des défauts VOLONTAIRES, anno
 mesurer ce que l'outil détecte et ce qu'il rate. Les niveaux ASIL sont plausibles mais inventés :
 ils ne proviennent d'aucune analyse de risques réelle.
 
-Deux jeux :
-- « dev »      : sert à écrire et régler les règles et les prompts ;
-- « held-out » : écrit APRÈS les règles, avec d'autres tournures, jamais utilisé pour les régler.
-  Il mesure la généralisation, comme un vrai projet le ferait.
+Trois jeux, comme dans un vrai projet d'apprentissage :
+- « dev »        : sert à écrire et régler les règles, le glossaire, les seuils et les prompts ;
+- « validation » : autres tournures ; sert à analyser les erreurs et à choisir les améliorations
+  (v0.1 l'appelait « held-out » : une fois utilisé pour corriger l'outil, il ne mesure plus
+  honnêtement la généralisation) ;
+- « test »       : écrit AVANT les améliorations de la v0.2 et jamais utilisé pour régler quoi que
+  ce soit. C'est le seul chiffre de généralisation à citer.
 
     python scripts/make_dataset.py   ->  data/*.json
 """
@@ -77,7 +80,10 @@ DEV_REQS = [
 ]
 
 # Conflits et doublons entre exigences (paires annotées)
-DEV_CONFLICTS = [("SYS-AEB-002", "SYS-AEB-006"), ("SYS-ACC-001", "SYS-ACC-007")]
+# (SYS-AEB-006, SYS-AEB-009) ajouté en v0.2 : à 3 km/h avec un piéton à 10 m, SYS-AEB-006 impose de
+# freiner et SYS-AEB-009 l'interdit. Conflit réel, manqué par l'annotation initiale et révélé par la
+# détection des conflits logiques (shall / shall not).
+DEV_CONFLICTS = [("SYS-AEB-002", "SYS-AEB-006"), ("SYS-ACC-001", "SYS-ACC-007"), ("SYS-AEB-006", "SYS-AEB-009")]
 DEV_DUPLICATES = [("SYS-LKA-001", "SYS-LKA-005")]
 
 # Cas de test (une exigence peut ne pas en avoir : c'est un défaut de couverture)
@@ -128,7 +134,7 @@ DEV_ISSUES = [
     ("ISS-030", "AEB cannot be switched off in settings", "The AEB on/off entry is missing in the vehicle settings menu.", ["SYS-AEB-007"], None, False),
 ]
 
-# --- Jeu held-out : écrit après les règles, autres tournures ---
+# --- Jeu de validation (« held-out » en v0.1) : écrit après les règles, autres tournures ---
 HO_REQS = [
     ("SYS-AEB-020", "SYS", "AEB", "D", [], "When the ego vehicle approaches a cyclist crossing its path with a TTC below 1.2 s, the AEB system shall brake with a deceleration of at least 5 m/s².", []),
     ("SYS-AEB-021", "SYS", "AEB", "B", [], "The AEB system shall respond promptly to a driver override.", ["VAGUE"]),
@@ -179,6 +185,54 @@ HO_ISSUES = [
 ]
 
 
+# --- Jeu de TEST verrouillé : écrit avant les améliorations de la v0.2, jamais utilisé pour régler ---
+TEST_REQS = [
+    ("SYS-AEB-040", "SYS", "AEB", "D", [], "When an oncoming vehicle is detected in the ego lane with a TTC below 2.0 s, the AEB system shall apply a deceleration of at least 7 m/s².", []),
+    ("SYS-AEB-041", "SYS", "AEB", "D", [], "When an oncoming vehicle is detected in the ego lane with a TTC below 2.0 s, the AEB system shall apply a deceleration of at least 4 m/s².", []),
+    ("SYS-AEB-042", "SYS", "AEB", "B", [], "The AEB system shall inform the driver about the reason of each intervention in an understandable manner.", ["VAGUE"]),
+    ("SYS-AEB-043", "SYS", "AEB", "D", [], "While the trailer mode is active, the AEB system shall not apply emergency braking.", []),
+    ("SYS-AEB-044", "SYS", "AEB", "D", [], "When an obstacle is detected below 10 m while the trailer mode is active, the AEB system shall apply emergency braking within 300 ms.", []),
+    ("SW-AEB-140", "SW", "AEB", "D", ["SYS-AEB-040"], "The arbitration module shall forward the AEB deceleration request to the brake system within 40 ms.", []),
+    ("SW-AEB-141", "SW", "AEB", "A", ["SYS-AEB-043"], "The trailer detection function shall set the trailer flag when a trailer is connected.", []),
+    ("SYS-ACC-040", "SYS", "ACC", "B", [], "While ACC is active and the road is wet, the ACC system shall increase the time gap by 0.5 s.", []),
+    ("SYS-ACC-041", "SYS", "ACC", "B", [], "The ACC system shall adapt its behaviour to the traffic situation.", ["VAGUE"]),
+    ("SYS-ACC-042", "SYS", "ACC", "B", [], "The ACC system shall decelerate gently when approaching a slower vehicle.", ["VAGUE"]),
+    ("SW-ACC-240", "SW", "ACC", "B", ["SYS-ACC-040"], "The rain sensor interface shall report the wiper status every 100 ms and the rain intensity every 500 ms.", ["COMPOUND"]),
+    ("SYS-LKA-040", "SYS", "LKA", "C", [], "If the lane markings are lost for more than 1 s, then the LKA system shall return the steering control to the driver within 200 ms.", []),
+    ("SYS-LKA-041", "SYS", "LKA", "C", [], "The LKA system ought to limit the steering rate to 10 deg/s.", ["WEAK_MODAL"]),
+    ("SYS-LKA-042", "SYS", "LKA", "QM", [], "The LKA system shall warn the driver about lane departure, road edges, construction zones, and similar situations.", ["OPEN_ENDED"]),
+    ("SYS-BSD-040", "SYS", "BSD", "A", [], "When the driver opens a door while a cyclist approaches from behind within 30 m, the BSD system shall activate the exit warning within 200 ms.", []),
+    ("SYS-BSD-041", "SYS", "BSD", "A", [], "Their warning shall be repeated every 2 s while the hazard remains.", ["PRONOUN"]),
+    ("SYS-HMI-040", "SYS", "HMI", "QM", [], "The ADAS HMI shall display the AEB status icon with a minimum height of 8 mm.", []),
+    ("SYS-DIAG-040", "SYS", "DIAG", "B", [], "The ADAS ECU shall detect a camera failure within 500.", ["MISSING_UNIT"]),
+    ("SYS-DIAG-041", "SYS", "DIAG", "B", [], "The ADAS ECU shall monitor all sensors permanently.", ["VAGUE"]),
+]
+TEST_CONFLICTS = [("SYS-AEB-040", "SYS-AEB-041"), ("SYS-AEB-043", "SYS-AEB-044")]
+TEST_DUPLICATES: list[tuple[str, str]] = []
+TEST_TESTS = {
+    "TC-140": ["SYS-AEB-040", "SW-AEB-140"], "TC-141": ["SYS-AEB-041"], "TC-142": ["SYS-AEB-042"], "TC-143": ["SYS-AEB-043", "SW-AEB-141"],
+    "TC-144": ["SYS-AEB-044"], "TC-240": ["SYS-ACC-040", "SW-ACC-240"], "TC-241": ["SYS-ACC-041"], "TC-242": ["SYS-ACC-042"],
+    "TC-340": ["SYS-LKA-040"], "TC-341": ["SYS-LKA-041"], "TC-342": ["SYS-LKA-042"], "TC-440": ["SYS-BSD-040"],
+    "TC-441": ["SYS-BSD-041"], "TC-540": ["SYS-DIAG-040"], "TC-541": ["SYS-DIAG-041"],
+}
+# Non couverte volontairement : SYS-HMI-040
+TEST_ISSUES = [
+    ("ISS-201", "AEB too weak against oncoming car", "Head-on scenario with a TTC of 1.8 s: the measured deceleration was only 4.5 m/s².", ["SYS-AEB-040", "SYS-AEB-041"], None, True),
+    ("ISS-202", "Emergency braking while towing a trailer", "Trailer connected: AEB braked hard at 70 km/h because of a sign gantry over the road.", ["SYS-AEB-043"], None, True),
+    ("ISS-203", "AEB intervened with a caravan attached", "With the caravan hitched, an emergency braking was triggered on the highway.", ["SYS-AEB-043"], "ISS-202", True),
+    ("ISS-204", "Time gap not increased on wet road", "Rain detected and wipers on, but ACC kept the 1.5 s gap.", ["SYS-ACC-040"], None, False),
+    ("ISS-205", "Steering not returned when lines disappear", "Lane lines faded for 2 s in a tunnel and LKA continued steering for 900 ms.", ["SYS-LKA-040"], None, True),
+    ("ISS-206", "LKA keeps control in tunnel without markings", "No lane markings in the tunnel section: LKA did not give the steering back to the driver.", ["SYS-LKA-040"], "ISS-205", True),
+    ("ISS-207", "Steering rate too high", "The steering wheel moved at 18 deg/s during an LKA intervention.", ["SYS-LKA-041"], None, True),
+    ("ISS-208", "Exit warning missing for cyclist", "Rear door opened with a cyclist 20 m behind: no exit warning was given.", ["SYS-BSD-040"], None, False),
+    ("ISS-209", "Exit warning not repeated", "The exit warning is shown once and never repeated although the cyclist is still approaching.", ["SYS-BSD-041"], None, False),
+    ("ISS-210", "AEB icon too small", "The AEB status icon measures 5 mm in height on the cluster.", ["SYS-HMI-040"], None, False),
+    ("ISS-211", "Camera fault detected late", "Camera unplugged: the failure was detected after 2 s.", ["SYS-DIAG-040"], None, False),
+    ("ISS-212", "Brake request forwarded late by arbitration", "The AEB deceleration request reaches the brake system after 65 ms.", ["SW-AEB-140"], None, True),
+    ("ISS-213", "Rain intensity not reported", "The rain sensor interface never sends the rain intensity value.", ["SW-ACC-240"], None, False),
+]
+
+
 def _reqs(rows):
     return [{"id": r[0], "level": r[1], "feature": r[2], "asil": r[3], "parents": r[4], "text": r[5]} for r in rows]
 
@@ -208,7 +262,8 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     for split, reqs, tests, issues, conflicts, dups in (
         ("dev", DEV_REQS, DEV_TESTS, DEV_ISSUES, DEV_CONFLICTS, DEV_DUPLICATES),
-        ("heldout", HO_REQS, HO_TESTS, HO_ISSUES, HO_CONFLICTS, HO_DUPLICATES),
+        ("validation", HO_REQS, HO_TESTS, HO_ISSUES, HO_CONFLICTS, HO_DUPLICATES),
+        ("test", TEST_REQS, TEST_TESTS, TEST_ISSUES, TEST_CONFLICTS, TEST_DUPLICATES),
     ):
         project = {
             "name": f"NovaDrive ADAS (fictif) – {split}",
@@ -219,7 +274,7 @@ def main() -> None:
         write(f"novadrive_{split}.json", project)
         write(f"annotations_{split}.json", _annotations(reqs, conflicts, dups, issues))
     print(f"dev : {len(DEV_REQS)} exigences, {len(DEV_ISSUES)} anomalies ; "
-          f"held-out : {len(HO_REQS)} exigences, {len(HO_ISSUES)} anomalies -> {OUT}")
+          f"validation : {len(HO_REQS)} / {len(HO_ISSUES)} ; test : {len(TEST_REQS)} / {len(TEST_ISSUES)} -> {OUT}")
 
 
 if __name__ == "__main__":

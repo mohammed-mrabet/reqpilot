@@ -37,25 +37,27 @@ def _print_review(review) -> None:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="reqpilot", description="Revue d'exigences ADAS et tri d'anomalies")
-    p.add_argument("--mode", choices=["auto", "offline", "llm"], default="auto")
+    p.add_argument("--mode", choices=["auto", "offline", "llm", "replay"], default="auto")
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="analyser une exigence")
     c.add_argument("text")
     c.add_argument("--feature", default="")
     c.add_argument("--asil", default="QM")
-    a = sub.add_parser("analyze", help="analyser un projet JSON ou ReqIF")
+    a = sub.add_parser("analyze", help="analyser un projet JSON, ReqIF ou CSV")
     a.add_argument("project")
+    a.add_argument("--issues", help="anomalies en CSV (export Jira…)")
     a.add_argument("--json", help="écrire le résultat complet en JSON")
     e = sub.add_parser("export", help="exporter le projet en ReqIF avec les défauts trouvés")
     e.add_argument("project")
     e.add_argument("out")
+    e.add_argument("--issues", help="anomalies en CSV (export Jira…)")
     args = p.parse_args(argv)
 
     if args.cmd == "check":
         req = Requirement(id="REQ", text=args.text, feature=args.feature, asil=args.asil)
         _print_review(review_requirement(req, get_llm(args.mode)))
         return 0
-    analysis = analyze(load_project(args.project), mode=args.mode)
+    analysis = analyze(load_project(args.project, args.issues), mode=args.mode)
     if args.cmd == "analyze":
         print(json.dumps(analysis.summary(), indent=2, ensure_ascii=False))
         if args.json:
