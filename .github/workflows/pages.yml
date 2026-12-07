@@ -1,0 +1,52 @@
+name: Démo web (GitHub Pages)
+
+# Construit le rapport HTML de démonstration et le publie sur GitHub Pages.
+# Avec le secret GROQ_API_KEY, le rapport et l'évaluation sont faits en mode LLM ;
+# sans lui, en mode hors ligne (règles seules).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Évaluation et rapport
+        run: |
+          python -m reqpilot.evaluate --mode offline
+          MODE=offline
+          if [ -n "$GROQ_API_KEY" ]; then
+            python -m reqpilot.evaluate --mode llm && MODE=llm
+          fi
+          python -m reqpilot.report data/novadrive_dev.json --mode $MODE --eval eval/results/report_$MODE.md --out site/index.html
+          python -m reqpilot.report data/novadrive_heldout.json --mode $MODE --out site/heldout.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

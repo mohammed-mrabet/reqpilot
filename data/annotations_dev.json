@@ -1,0 +1,335 @@
+{
+  "requirements": {
+    "SYS-AEB-001": [],
+    "SYS-AEB-002": [],
+    "SYS-AEB-003": [
+      "VAGUE"
+    ],
+    "SYS-AEB-004": [],
+    "SYS-AEB-005": [
+      "ESCAPE"
+    ],
+    "SYS-AEB-006": [],
+    "SYS-AEB-007": [
+      "COMPOUND"
+    ],
+    "SYS-AEB-008": [
+      "MISSING_UNIT",
+      "WEAK_MODAL"
+    ],
+    "SYS-AEB-009": [],
+    "SW-AEB-101": [],
+    "SW-AEB-102": [],
+    "SW-AEB-103": [
+      "OPEN_ENDED",
+      "VAGUE"
+    ],
+    "SW-AEB-104": [
+      "PRONOUN"
+    ],
+    "SW-AEB-105": [],
+    "SW-AEB-106": [],
+    "SYS-ACC-001": [],
+    "SYS-ACC-002": [
+      "COMPOUND"
+    ],
+    "SYS-ACC-003": [
+      "VAGUE"
+    ],
+    "SYS-ACC-004": [],
+    "SYS-ACC-005": [],
+    "SYS-ACC-006": [
+      "ESCAPE"
+    ],
+    "SYS-ACC-007": [],
+    "SW-ACC-201": [],
+    "SW-ACC-202": [],
+    "SW-ACC-203": [],
+    "SW-ACC-204": [
+      "WEAK_MODAL"
+    ],
+    "SW-ACC-205": [],
+    "SYS-LKA-001": [],
+    "SYS-LKA-002": [
+      "VAGUE"
+    ],
+    "SYS-LKA-003": [],
+    "SYS-LKA-004": [
+      "COMPOUND"
+    ],
+    "SYS-LKA-005": [],
+    "SYS-LKA-006": [],
+    "SW-LKA-301": [
+      "MISSING_UNIT"
+    ],
+    "SW-LKA-302": [],
+    "SW-LKA-303": [],
+    "SYS-BSD-001": [],
+    "SYS-BSD-002": [
+      "VAGUE"
+    ],
+    "SYS-BSD-003": [
+      "WEAK_MODAL"
+    ],
+    "SYS-BSD-004": [
+      "OPEN_ENDED"
+    ],
+    "SW-BSD-401": [],
+    "SW-BSD-402": [
+      "PRONOUN"
+    ],
+    "SW-BSD-403": [],
+    "SYS-HMI-001": [
+      "VAGUE"
+    ],
+    "SYS-HMI-002": [],
+    "SYS-DIAG-001": [],
+    "SYS-DIAG-002": [
+      "MISSING_UNIT"
+    ]
+  },
+  "conflicts": [
+    [
+      "SYS-AEB-002",
+      "SYS-AEB-006"
+    ],
+    [
+      "SYS-ACC-001",
+      "SYS-ACC-007"
+    ]
+  ],
+  "duplicates": [
+    [
+      "SYS-LKA-001",
+      "SYS-LKA-005"
+    ]
+  ],
+  "issues": {
+    "ISS-001": {
+      "linked": [
+        "SYS-AEB-001",
+        "SW-AEB-101"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-002": {
+      "linked": [
+        "SYS-AEB-001",
+        "SW-AEB-101"
+      ],
+      "duplicate_of": "ISS-001",
+      "safety_relevant": true
+    },
+    "ISS-003": {
+      "linked": [
+        "SYS-AEB-002",
+        "SYS-AEB-006"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-004": {
+      "linked": [
+        "SYS-AEB-005"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-005": {
+      "linked": [
+        "SYS-AEB-004",
+        "SW-AEB-104"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-006": {
+      "linked": [
+        "SYS-ACC-001",
+        "SYS-ACC-007"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-007": {
+      "linked": [
+        "SYS-ACC-004",
+        "SW-ACC-202"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-008": {
+      "linked": [
+        "SYS-ACC-004",
+        "SW-ACC-202"
+      ],
+      "duplicate_of": "ISS-007",
+      "safety_relevant": true
+    },
+    "ISS-009": {
+      "linked": [
+        "SYS-ACC-002",
+        "SW-ACC-204"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-010": {
+      "linked": [
+        "SYS-LKA-001",
+        "SW-LKA-303"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-011": {
+      "linked": [
+        "SYS-LKA-003",
+        "SW-LKA-302"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-012": {
+      "linked": [
+        "SYS-LKA-002"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-013": {
+      "linked": [
+        "SYS-BSD-001",
+        "SW-BSD-401"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-014": {
+      "linked": [
+        "SYS-BSD-002",
+        "SYS-BSD-004"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-015": {
+      "linked": [
+        "SYS-BSD-003",
+        "SW-BSD-403"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-016": {
+      "linked": [
+        "SYS-HMI-002"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-017": {
+      "linked": [
+        "SYS-DIAG-001"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-018": {
+      "linked": [
+        "SYS-DIAG-002"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-019": {
+      "linked": [
+        "SYS-BSD-001",
+        "SW-BSD-401"
+      ],
+      "duplicate_of": "ISS-013",
+      "safety_relevant": false
+    },
+    "ISS-020": {
+      "linked": [
+        "SYS-AEB-009"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-021": {
+      "linked": [
+        "SW-AEB-102",
+        "SYS-AEB-002"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-022": {
+      "linked": [
+        "SW-AEB-106"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-023": {
+      "linked": [
+        "SYS-ACC-005",
+        "SW-ACC-205"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-024": {
+      "linked": [
+        "SW-ACC-203"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-025": {
+      "linked": [
+        "SYS-LKA-006"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-026": {
+      "linked": [
+        "SW-LKA-301"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-027": {
+      "linked": [
+        "SW-AEB-105"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": true
+    },
+    "ISS-028": {
+      "linked": [
+        "SYS-AEB-005"
+      ],
+      "duplicate_of": "ISS-004",
+      "safety_relevant": true
+    },
+    "ISS-029": {
+      "linked": [
+        "SYS-AEB-003"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    },
+    "ISS-030": {
+      "linked": [
+        "SYS-AEB-007"
+      ],
+      "duplicate_of": null,
+      "safety_relevant": false
+    }
+  }
+}

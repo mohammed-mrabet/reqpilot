@@ -1,0 +1,337 @@
+[
+  {
+    "split": "dev",
+    "mode": "offline",
+    "seconds": 0.1,
+    "llm_calls": 0,
+    "requirements": 47,
+    "issues": 30,
+    "defects": {
+      "micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0
+      },
+      "per_type": {
+        "VAGUE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        },
+        "ESCAPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "OPEN_ENDED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "MISSING_UNIT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "COMPOUND": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "WEAK_MODAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "PRONOUN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "pairs": {
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "duplicates": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "triage": {
+      "top1_accuracy": 0.9333333333333333,
+      "links": {
+        "precision": 0.825,
+        "recall": 0.717391304347826,
+        "f1": 0.7674418604651162,
+        "tp": 33,
+        "fp": 7,
+        "fn": 13
+      },
+      "duplicates": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0
+      },
+      "safety": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333333333333333,
+        "tp": 14,
+        "fp": 2,
+        "fn": 0
+      },
+      "human_review": 16
+    },
+    "errors": {
+      "requirements": [],
+      "issues": [
+        {
+          "id": "ISS-002",
+          "predicted": [
+            "SYS-AEB-009",
+            "SYS-AEB-008"
+          ],
+          "expected": [
+            "SW-AEB-101",
+            "SYS-AEB-001"
+          ],
+          "safety_missed": false
+        },
+        {
+          "id": "ISS-010",
+          "predicted": [
+            "SYS-LKA-005",
+            "SYS-LKA-001"
+          ],
+          "expected": [
+            "SW-LKA-303",
+            "SYS-LKA-001"
+          ],
+          "safety_missed": false
+        }
+      ]
+    }
+  },
+  {
+    "split": "heldout",
+    "mode": "offline",
+    "seconds": 0.0,
+    "llm_calls": 0,
+    "requirements": 22,
+    "issues": 12,
+    "defects": {
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "tp": 10,
+        "fp": 0,
+        "fn": 5
+      },
+      "per_type": {
+        "VAGUE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 4,
+          "fp": 0,
+          "fn": 4
+        },
+        "ESCAPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "OPEN_ENDED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "MISSING_UNIT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "COMPOUND": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "WEAK_MODAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "PRONOUN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "pairs": {
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "duplicates": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "triage": {
+      "top1_accuracy": 0.9166666666666666,
+      "links": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "f1": 0.888888888888889,
+        "tp": 12,
+        "fp": 2,
+        "fn": 1
+      },
+      "duplicates": {
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "safety": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "tp": 6,
+        "fp": 0,
+        "fn": 2
+      },
+      "human_review": 6
+    },
+    "errors": {
+      "requirements": [
+        {
+          "id": "SYS-AEB-023",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-LKA-022",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-ACC-023",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-BSD-022",
+          "missed": [
+            "VAGUE"
+          ],
+          "extra": []
+        },
+        {
+          "id": "SYS-DIAG-021",
+          "missed": [
+            "COMPOUND"
+          ],
+          "extra": []
+        }
+      ],
+      "issues": [
+        {
+          "id": "ISS-104",
+          "predicted": [
+            "SYS-ACC-023",
+            "SYS-ACC-020"
+          ],
+          "expected": [
+            "SYS-ACC-020"
+          ],
+          "safety_missed": true
+        },
+        {
+          "id": "ISS-110",
+          "predicted": [
+            "SYS-DIAG-020"
+          ],
+          "expected": [
+            "SYS-DIAG-020"
+          ],
+          "safety_missed": true
+        }
+      ]
+    }
+  }
+]

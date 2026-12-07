@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Dépendances
+        run: pip install -e ".[app,dev]"
+      - name: Lint (ruff)
+        run: ruff check src tests app.py scripts
+      - name: Tests (règles, traçabilité, ReqIF, agents avec LLM simulé, API)
+        run: pytest -q
+      - name: Évaluation hors ligne (dev + held-out)
+        run: python -m reqpilot.evaluate --mode offline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ matrix.python }}
+          path: eval/results/

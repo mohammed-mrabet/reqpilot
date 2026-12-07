@@ -1,0 +1,765 @@
+{
+  "name": "NovaDrive ADAS (fictif) – dev",
+  "requirements": [
+    {
+      "id": "SYS-AEB-001",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When a collision with a vehicle ahead is predicted with a time-to-collision (TTC) below 1.5 s, the AEB system shall apply the brakes with a deceleration of at least 6 m/s²."
+    },
+    {
+      "id": "SYS-AEB-002",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When a pedestrian is detected in the vehicle path at a distance below 15 m and the vehicle speed is between 10 km/h and 60 km/h, the AEB system shall trigger emergency braking within 200 ms."
+    },
+    {
+      "id": "SYS-AEB-003",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [],
+      "text": "The AEB system shall warn the driver quickly before an emergency braking."
+    },
+    {
+      "id": "SYS-AEB-004",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [],
+      "text": "If the front radar reports a failure, then the AEB system shall inform the driver with a warning on the instrument cluster within 1 s."
+    },
+    {
+      "id": "SYS-AEB-005",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "The AEB system shall avoid false braking as far as possible."
+    },
+    {
+      "id": "SYS-AEB-006",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "When a pedestrian is detected in the vehicle path at a distance below 15 m, the AEB system shall trigger emergency braking within 500 ms."
+    },
+    {
+      "id": "SYS-AEB-007",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "QM",
+      "parents": [],
+      "text": "The driver shall be able to deactivate the AEB function in the vehicle settings menu, and the AEB function shall be reactivated at each ignition cycle."
+    },
+    {
+      "id": "SYS-AEB-008",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "The AEB system should detect stationary vehicles at a distance of 80."
+    },
+    {
+      "id": "SYS-AEB-009",
+      "level": "SYS",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [],
+      "text": "While the vehicle speed is below 5 km/h, the AEB system shall not trigger emergency braking."
+    },
+    {
+      "id": "SW-AEB-101",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [
+        "SYS-AEB-001"
+      ],
+      "text": "The braking request module shall send a deceleration request of 6 m/s² to the brake controller within 50 ms after the TTC falls below 1.5 s."
+    },
+    {
+      "id": "SW-AEB-102",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [
+        "SYS-AEB-002"
+      ],
+      "text": "The perception module shall classify pedestrians with a recall of at least 95 % on the validation dataset."
+    },
+    {
+      "id": "SW-AEB-103",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [],
+      "text": "The AEB software shall log all relevant events, etc."
+    },
+    {
+      "id": "SW-AEB-104",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [
+        "SYS-AEB-004"
+      ],
+      "text": "It shall send the failure status to the instrument cluster every 100 ms."
+    },
+    {
+      "id": "SW-AEB-105",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "B",
+      "parents": [
+        "SYS-AEB-001"
+      ],
+      "text": "The brake controller interface shall acknowledge each deceleration request within 20 ms."
+    },
+    {
+      "id": "SW-AEB-106",
+      "level": "SW",
+      "feature": "AEB",
+      "asil": "D",
+      "parents": [
+        "SYS-AEB-002"
+      ],
+      "text": "The fusion module shall associate camera and radar objects within 30 ms of their reception."
+    },
+    {
+      "id": "SYS-ACC-001",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "While ACC is active, the ACC system shall maintain the time gap to the preceding vehicle selected by the driver between 1.0 s and 2.5 s."
+    },
+    {
+      "id": "SYS-ACC-002",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "While ACC is active, the ACC system shall limit the vehicle acceleration to 2.0 m/s² and the deceleration to 3.5 m/s²."
+    },
+    {
+      "id": "SYS-ACC-003",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "QM",
+      "parents": [],
+      "text": "The ACC system shall provide a comfortable and smooth driving experience."
+    },
+    {
+      "id": "SYS-ACC-004",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "C",
+      "parents": [],
+      "text": "When the driver presses the brake pedal, the ACC system shall deactivate within 100 ms."
+    },
+    {
+      "id": "SYS-ACC-005",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "The ACC system shall be available at vehicle speeds between 30 and 160 km/h."
+    },
+    {
+      "id": "SYS-ACC-006",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "When the preceding vehicle stops, the ACC system shall stop the vehicle at a distance of at least 3 m behind it, if possible."
+    },
+    {
+      "id": "SYS-ACC-007",
+      "level": "SYS",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [],
+      "text": "While ACC is active, the ACC system shall maintain the time gap to the preceding vehicle between 0.8 s and 2.5 s."
+    },
+    {
+      "id": "SW-ACC-201",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [
+        "SYS-ACC-001"
+      ],
+      "text": "The longitudinal controller shall compute the target speed every 20 ms."
+    },
+    {
+      "id": "SW-ACC-202",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "C",
+      "parents": [
+        "SYS-ACC-004"
+      ],
+      "text": "The ACC state machine shall switch from ACTIVE to STANDBY when the brake pedal signal is received."
+    },
+    {
+      "id": "SW-ACC-203",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [
+        "SYS-ACC-099"
+      ],
+      "text": "The radar driver shall provide object lists at 20 Hz."
+    },
+    {
+      "id": "SW-ACC-204",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [
+        "SYS-ACC-002"
+      ],
+      "text": "The ACC software will saturate the acceleration request to the limits defined in the calibration."
+    },
+    {
+      "id": "SW-ACC-205",
+      "level": "SW",
+      "feature": "ACC",
+      "asil": "B",
+      "parents": [
+        "SYS-ACC-005"
+      ],
+      "text": "The ACC software shall reject an activation request when the vehicle speed is below 30 km/h or above 160 km/h."
+    },
+    {
+      "id": "SYS-LKA-001",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "When the vehicle crosses a lane marking without the turn indicator activated and the vehicle speed is above 60 km/h, the LKA system shall apply a corrective steering torque of at most 3 Nm."
+    },
+    {
+      "id": "SYS-LKA-002",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "B",
+      "parents": [],
+      "text": "The LKA system shall detect lane markings in all weather conditions."
+    },
+    {
+      "id": "SYS-LKA-003",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "If the driver applies a steering torque above 2.5 Nm, then the LKA system shall hand back control to the driver within 100 ms."
+    },
+    {
+      "id": "SYS-LKA-004",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "QM",
+      "parents": [],
+      "text": "The LKA system shall display its status to the driver and shall emit an acoustic warning when it becomes unavailable."
+    },
+    {
+      "id": "SYS-LKA-005",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [],
+      "text": "When the vehicle drifts over a lane marking with no turn indicator and a speed above 60 km/h, the LKA system shall apply a corrective steering torque of at most 3 Nm."
+    },
+    {
+      "id": "SYS-LKA-006",
+      "level": "SYS",
+      "feature": "LKA",
+      "asil": "QM",
+      "parents": [],
+      "text": "Where the vehicle is equipped with a front camera, the LKA system shall be available after the driver activates it in the settings menu."
+    },
+    {
+      "id": "SW-LKA-301",
+      "level": "SW",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [
+        "SYS-LKA-001"
+      ],
+      "text": "The lane detection module shall estimate the lateral offset to the lane marking with an accuracy of 0.1."
+    },
+    {
+      "id": "SW-LKA-302",
+      "level": "SW",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [
+        "SYS-LKA-003"
+      ],
+      "text": "The torque monitoring function shall sample the steering torque sensor every 10 ms."
+    },
+    {
+      "id": "SW-LKA-303",
+      "level": "SW",
+      "feature": "LKA",
+      "asil": "C",
+      "parents": [
+        "SYS-LKA-001"
+      ],
+      "text": "The steering request shall be limited to 3 Nm by the torque limiter."
+    },
+    {
+      "id": "SYS-BSD-001",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "When a vehicle is present in the blind spot zone and the turn indicator is activated on the same side, the BSD system shall flash the side mirror warning light at 2 Hz."
+    },
+    {
+      "id": "SYS-BSD-002",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "The BSD system shall detect vehicles in the blind spot zone at an adequate range."
+    },
+    {
+      "id": "SYS-BSD-003",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "The BSD system must indicate a degraded mode if the rear radars are blocked."
+    },
+    {
+      "id": "SYS-BSD-004",
+      "level": "SYS",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [],
+      "text": "The BSD system shall warn for vehicles, motorcycles, bicycles and so on."
+    },
+    {
+      "id": "SW-BSD-401",
+      "level": "SW",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [
+        "SYS-BSD-001"
+      ],
+      "text": "The warning manager shall activate the mirror light output within 150 ms after the turn indicator is activated."
+    },
+    {
+      "id": "SW-BSD-402",
+      "level": "SW",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [
+        "SYS-BSD-002"
+      ],
+      "text": "This function shall discard radar targets with a confidence below 0.7."
+    },
+    {
+      "id": "SW-BSD-403",
+      "level": "SW",
+      "feature": "BSD",
+      "asil": "A",
+      "parents": [
+        "SYS-BSD-003"
+      ],
+      "text": "The radar blockage detector shall report a blockage when the mean signal power stays below -90 dBm for 5 s."
+    },
+    {
+      "id": "SYS-HMI-001",
+      "level": "SYS",
+      "feature": "HMI",
+      "asil": "QM",
+      "parents": [],
+      "text": "The ADAS HMI shall display ADAS warnings in a user-friendly way."
+    },
+    {
+      "id": "SYS-HMI-002",
+      "level": "SYS",
+      "feature": "HMI",
+      "asil": "B",
+      "parents": [],
+      "text": "When an ADAS function becomes unavailable, the ADAS HMI shall display an unavailability message within 500 ms."
+    },
+    {
+      "id": "SYS-DIAG-001",
+      "level": "SYS",
+      "feature": "DIAG",
+      "asil": "B",
+      "parents": [],
+      "text": "When a sensor failure is detected, the ADAS ECU shall store a diagnostic trouble code within 1 s."
+    },
+    {
+      "id": "SYS-DIAG-002",
+      "level": "SYS",
+      "feature": "DIAG",
+      "asil": "QM",
+      "parents": [],
+      "text": "The ADAS ECU shall be ready to operate in less than 300 after power-up."
+    }
+  ],
+  "tests": [
+    {
+      "id": "TC-001",
+      "verifies": [
+        "SYS-AEB-001",
+        "SW-AEB-101"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "verifies": [
+        "SYS-AEB-002",
+        "SW-AEB-106"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "verifies": [
+        "SYS-AEB-003"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "verifies": [
+        "SYS-AEB-004",
+        "SW-AEB-104"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "verifies": [
+        "SYS-AEB-005"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "verifies": [
+        "SYS-AEB-006"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "verifies": [
+        "SYS-AEB-007"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "verifies": [
+        "SYS-AEB-008"
+      ]
+    },
+    {
+      "id": "TC-009",
+      "verifies": [
+        "SYS-AEB-009"
+      ]
+    },
+    {
+      "id": "TC-010",
+      "verifies": [
+        "SW-AEB-102"
+      ]
+    },
+    {
+      "id": "TC-011",
+      "verifies": [
+        "SW-AEB-105"
+      ]
+    },
+    {
+      "id": "TC-020",
+      "verifies": [
+        "SYS-ACC-001",
+        "SW-ACC-201"
+      ]
+    },
+    {
+      "id": "TC-021",
+      "verifies": [
+        "SYS-ACC-002",
+        "SW-ACC-204"
+      ]
+    },
+    {
+      "id": "TC-022",
+      "verifies": [
+        "SYS-ACC-003"
+      ]
+    },
+    {
+      "id": "TC-023",
+      "verifies": [
+        "SYS-ACC-004",
+        "SW-ACC-202"
+      ]
+    },
+    {
+      "id": "TC-024",
+      "verifies": [
+        "SYS-ACC-005",
+        "SW-ACC-205"
+      ]
+    },
+    {
+      "id": "TC-025",
+      "verifies": [
+        "SYS-ACC-006"
+      ]
+    },
+    {
+      "id": "TC-026",
+      "verifies": [
+        "SYS-ACC-007"
+      ]
+    },
+    {
+      "id": "TC-027",
+      "verifies": [
+        "SW-ACC-203"
+      ]
+    },
+    {
+      "id": "TC-030",
+      "verifies": [
+        "SYS-LKA-001",
+        "SW-LKA-303"
+      ]
+    },
+    {
+      "id": "TC-031",
+      "verifies": [
+        "SYS-LKA-002",
+        "SW-LKA-301"
+      ]
+    },
+    {
+      "id": "TC-032",
+      "verifies": [
+        "SYS-LKA-003"
+      ]
+    },
+    {
+      "id": "TC-033",
+      "verifies": [
+        "SYS-LKA-004"
+      ]
+    },
+    {
+      "id": "TC-034",
+      "verifies": [
+        "SYS-LKA-005"
+      ]
+    },
+    {
+      "id": "TC-035",
+      "verifies": [
+        "SYS-LKA-006"
+      ]
+    },
+    {
+      "id": "TC-040",
+      "verifies": [
+        "SYS-BSD-001",
+        "SW-BSD-401"
+      ]
+    },
+    {
+      "id": "TC-041",
+      "verifies": [
+        "SYS-BSD-002",
+        "SW-BSD-402"
+      ]
+    },
+    {
+      "id": "TC-042",
+      "verifies": [
+        "SYS-BSD-003",
+        "SW-BSD-403"
+      ]
+    },
+    {
+      "id": "TC-043",
+      "verifies": [
+        "SYS-BSD-004"
+      ]
+    },
+    {
+      "id": "TC-050",
+      "verifies": [
+        "SYS-HMI-001"
+      ]
+    },
+    {
+      "id": "TC-051",
+      "verifies": [
+        "SYS-DIAG-001"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-001",
+      "title": "AEB did not brake for stopped car at 50 km/h",
+      "description": "During test drive TD-12 the ego vehicle approached a stationary car at 50 km/h. The TTC went below 1.5 s but no braking request was sent to the brake controller."
+    },
+    {
+      "id": "ISS-002",
+      "title": "No emergency braking on stationary vehicle",
+      "description": "Stationary target, ego speed 48 km/h: the deceleration request is missing although the computed TTC is under 1.5 s."
+    },
+    {
+      "id": "ISS-003",
+      "title": "Pedestrian braking triggered too late",
+      "description": "Pedestrian dummy at 12 m in the path, ego speed 30 km/h. Emergency braking started 420 ms after the pedestrian detection."
+    },
+    {
+      "id": "ISS-004",
+      "title": "False braking under highway bridge",
+      "description": "Unexpected emergency braking at 110 km/h when passing under a bridge. Radar reflection on the bridge structure is suspected."
+    },
+    {
+      "id": "ISS-005",
+      "title": "Radar failure warning not displayed",
+      "description": "Front radar unplugged on the bench: no warning appears on the instrument cluster, the failure status message is not received."
+    },
+    {
+      "id": "ISS-006",
+      "title": "ACC time gap below 1 s",
+      "description": "With ACC active and the shortest gap setting, the measured time gap to the preceding vehicle was 0.85 s."
+    },
+    {
+      "id": "ISS-007",
+      "title": "ACC does not deactivate on brake pedal",
+      "description": "Driver pressed the brake pedal: ACC stayed active for 400 ms and kept accelerating."
+    },
+    {
+      "id": "ISS-008",
+      "title": "ACC remains engaged after driver braking",
+      "description": "After a brake pedal press the ACC state machine stays in ACTIVE instead of switching to STANDBY."
+    },
+    {
+      "id": "ISS-009",
+      "title": "Harsh acceleration with ACC",
+      "description": "Passengers report a jerky start: longitudinal acceleration peak of 2.6 m/s² recorded with ACC active."
+    },
+    {
+      "id": "ISS-010",
+      "title": "LKA corrective torque too strong",
+      "description": "Lane departure test at 80 km/h: the corrective steering torque reached 4.2 Nm."
+    },
+    {
+      "id": "ISS-011",
+      "title": "LKA does not hand back control to driver",
+      "description": "Driver applied 3 Nm on the steering wheel, LKA kept steering for 600 ms before releasing."
+    },
+    {
+      "id": "ISS-012",
+      "title": "Lane markings lost at night in rain",
+      "description": "Night drive in heavy rain: lane markings not detected for 40 % of the route."
+    },
+    {
+      "id": "ISS-013",
+      "title": "Blind spot light flashes at wrong frequency",
+      "description": "Mirror warning light flashes at 1 Hz instead of 2 Hz when the turn indicator is on with a car in the blind spot."
+    },
+    {
+      "id": "ISS-014",
+      "title": "No blind spot warning for motorcycle",
+      "description": "A motorcycle stayed in the left blind spot zone for 3 s without any warning."
+    },
+    {
+      "id": "ISS-015",
+      "title": "Blocked rear radar not reported",
+      "description": "Rear bumper covered with mud: no degraded mode indication was shown to the driver."
+    },
+    {
+      "id": "ISS-016",
+      "title": "Unavailability message displayed late",
+      "description": "LKA became unavailable after camera blindness, the HMI message appeared after 1.2 s."
+    },
+    {
+      "id": "ISS-017",
+      "title": "No DTC stored after camera disconnection",
+      "description": "Front camera disconnected during operation: no diagnostic trouble code found in memory."
+    },
+    {
+      "id": "ISS-018",
+      "title": "ADAS ECU slow to start",
+      "description": "The ADAS ECU becomes ready 450 ms after power-up."
+    },
+    {
+      "id": "ISS-019",
+      "title": "Blind spot mirror LED blinking slowly",
+      "description": "The blind spot indicator LED in the mirror blinks too slowly, about once per second."
+    },
+    {
+      "id": "ISS-020",
+      "title": "AEB triggered at 3 km/h in car park",
+      "description": "Emergency braking triggered at 3 km/h while parking near a wall."
+    },
+    {
+      "id": "ISS-021",
+      "title": "Child pedestrian classified as unknown object",
+      "description": "Child dummy crossing the road was classified as an unknown object by the perception module."
+    },
+    {
+      "id": "ISS-022",
+      "title": "Camera radar fusion latency over budget",
+      "description": "Object association between camera and radar takes 55 ms in dense traffic."
+    },
+    {
+      "id": "ISS-023",
+      "title": "ACC activation accepted at 20 km/h",
+      "description": "ACC could be activated at 20 km/h on a city road."
+    },
+    {
+      "id": "ISS-024",
+      "title": "Radar object list rate drops to 10 Hz",
+      "description": "The radar driver publishes object lists at 10 Hz under high CPU load."
+    },
+    {
+      "id": "ISS-025",
+      "title": "LKA available without activation in settings",
+      "description": "LKA intervened although the driver never activated it in the settings menu."
+    },
+    {
+      "id": "ISS-026",
+      "title": "Lateral offset error of 0.3 m",
+      "description": "The lane detection module estimates the lateral offset with a 0.3 m error on worn markings."
+    },
+    {
+      "id": "ISS-027",
+      "title": "Brake controller acknowledgement too slow",
+      "description": "Deceleration requests are acknowledged by the brake controller interface after 35 ms."
+    },
+    {
+      "id": "ISS-028",
+      "title": "Phantom braking on motorway overpass",
+      "description": "Sudden braking with no obstacle when driving under an overpass on the motorway."
+    },
+    {
+      "id": "ISS-029",
+      "title": "No driver warning before AEB intervention",
+      "description": "AEB braked without any prior visual or acoustic warning to the driver."
+    },
+    {
+      "id": "ISS-030",
+      "title": "AEB cannot be switched off in settings",
+      "description": "The AEB on/off entry is missing in the vehicle settings menu."
+    }
+  ]
+}
